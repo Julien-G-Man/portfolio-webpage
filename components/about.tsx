@@ -61,8 +61,8 @@ export function About() {
                 <p className="text-sm text-muted-foreground font-medium">Projects Deployed</p>
               </div>
               <div className="bg-background border border-border rounded-none p-6 hover:border-accent/50 transition-colors">
-                <p className="text-3xl font-bold text-accent mb-2">2026</p>
-                <p className="text-sm text-muted-foreground font-medium">Enactus National Champions</p>
+                <p className="text-3xl font-bold text-accent mb-2">3</p>
+                <p className="text-sm text-muted-foreground font-medium">Live Products</p>
               </div>
               <div className="bg-background border border-border rounded-none p-6 hover:border-accent/50 transition-colors">
                 <p className="text-3xl font-bold text-accent mb-2">2</p>
