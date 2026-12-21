@@ -58,11 +58,44 @@ function useActiveSection(enabled: boolean) {
   return active
 }
 
+/**
+ * Whether the page behind the logo is dark. Dark areas carry a data-nav-dark
+ * attribute (hero, About, footer, the projects page hero).
+ */
+function useLogoOnDark() {
+  const [onDark, setOnDark] = useState(true)
+
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const below = document
+        .elementsFromPoint(48, 40)
+        .find((element) => !element.closest('header'))
+      setOnDark(Boolean(below?.closest('[data-nav-dark]')))
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  return onDark
+}
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
   const isHome = pathname === '/'
   const activeSection = useActiveSection(isHome)
+  const logoOnDark = useLogoOnDark()
 
   const isActive = (item: NavItem) =>
     isHome ? activeSection === item.sectionId : Boolean(item.href && pathname.startsWith(item.href))
@@ -74,7 +107,9 @@ export function Header() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-4 lg:px-6">
         <HomeSectionLink
           sectionId="hero"
-          className={`pointer-events-auto px-5 py-1.5 font-[family-name:var(--font-script)] text-2xl leading-none text-white md:text-3xl ${pill}`}
+          className={`pointer-events-auto py-2 font-[family-name:var(--font-script)] text-3xl leading-none transition-colors duration-300 md:text-4xl ${
+            logoOnDark ? 'text-white' : 'text-accent'
+          }`}
         >
           Julien G. Manana
         </HomeSectionLink>

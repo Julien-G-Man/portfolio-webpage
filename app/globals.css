@@ -127,6 +127,10 @@
     /* stylelint-disable-next-line at-rule-no-unknown */
     @apply bg-background text-foreground;
   }
+  /* Keep section headings clear of the floating navbar when jumping to them. */
+  html {
+    scroll-padding-top: 6rem;
+  }
 }
 
 /* Hero button custom hover color */

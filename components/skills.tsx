@@ -1,7 +1,6 @@
 'use client'
 
 import Image from 'next/image'
-import { Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 type SkillCategory = {
@@ -106,10 +105,6 @@ export function Skills() {
         <div className="mx-auto w-full max-w-6xl px-6 lg:px-12">
           {/* Section Header */}
           <div className="mb-12 md:mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary rounded-full border border-border mb-4">
-              <Zap size={16} className="text-accent" />
-              <span className="text-xs font-medium text-accent">Technical Arsenal</span>
-            </div>
             <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">Skills & Tools</h2>
             <p className="text-lg text-muted-foreground">What I've picked up so far, and keep adding to</p>
           </div>
@@ -124,7 +119,7 @@ export function Skills() {
                   type="button"
                   onClick={() => scrollToPanel(index)}
                   aria-expanded={isActive}
-                  className={`group relative min-w-0 basis-0 overflow-hidden border text-left transition-[flex-grow,border-color] duration-500 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                  className={`group relative min-w-0 basis-0 overflow-hidden rounded-2xl border text-left transition-[flex-grow,border-color] duration-500 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isActive ? 'grow-[5] border-accent/60' : 'grow border-border'
                   }`}
                 >
@@ -176,7 +171,7 @@ export function Skills() {
           {/* Mobile: stacked cards */}
           <div className="space-y-4 md:hidden">
             {skillCategories.map((item, index) => (
-              <div key={item.category} className="relative overflow-hidden border border-border p-6">
+              <div key={item.category} className="relative overflow-hidden rounded-2xl border border-border p-6">
                 <Image src={item.image} alt="" fill sizes="100vw" className="object-cover" />
                 <div className="absolute inset-0 bg-black/75" />
                 <div className="relative">

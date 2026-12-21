@@ -11,12 +11,13 @@ export function Hero() {
   return (
     <section
       id="hero"
+      data-nav-dark
       className="relative min-h-screen pt-24 overflow-hidden bg-background"
     >
       {/* Background image as an absolutely-positioned <img> to avoid tiling */}
       <img
         src="/hero.jpg"
-        alt="Hero background featuring abstract technology imagery behind Julien Glory Manana"
+        alt="Portrait of Julien Glory Manana"
         className="absolute inset-0 h-full w-full object-cover object-[20%_top] lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[72%] lg:object-[52%_35%]"
         style={{ pointerEvents: 'none' }}
       />
@@ -31,15 +32,10 @@ export function Hero() {
         <div className="flex flex-col justify-center min-h-[calc(100vh-120px)]">
           {/* Content */}
           <div className="max-w-xl space-y-6 sm:space-y-8 lg:max-w-2xl">
-            <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                Julien Glory{' '}
-                <span className="mt-2 inline-block rounded-lg bg-gradient-to-b from-red-500 to-red-700 px-3 pb-1 pt-0.5 text-white shadow-lg shadow-red-900/30 sm:mt-0">Manana</span>
-              </h1>
-              <p className="text-lg sm:text-xl text-white/80 leading-relaxed">
-                I build AI systems that retrieve, reason, and act, and that can show their evidence.
-              </p>
-            </div>
+            <h1 className="text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
+              I build AI systems that retrieve, reason, and act, and can show their{' '}
+              <span className="mt-2 inline-block rounded-lg bg-gradient-to-b from-red-500 to-red-700 px-3 pb-1 pt-0.5 text-white shadow-lg shadow-red-900/30">evidence.</span>
+            </h1>
 
             {/* Key Details */}
             <div className="flex flex-col sm:flex-row gap-6 text-sm">
@@ -70,7 +66,7 @@ export function Hero() {
               <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3">
               <button
                 onClick={() => scrollToSection('projects')}
-                className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-6 py-3 bg-accent dark:bg-yellow-300 text-white dark:text-black font-medium rounded-none transition-colors group hero-btn"
+                className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-6 py-3 bg-accent dark:bg-yellow-300 text-white dark:text-black font-medium rounded-full transition-colors group hero-btn"
               >
                 See Projects
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
@@ -78,7 +74,7 @@ export function Hero() {
               <a
                 href="/Julien-Glory-Manana-Resume-June-2026.pdf"
                 download
-                className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-6 py-3 border border-white/30 text-white font-medium rounded-none hover:bg-white/10 transition-colors"
+                className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-6 py-3 border border-white/30 text-white font-medium rounded-full hover:bg-white/10 transition-colors"
               >
                 Download CV
                 <Download size={18} />

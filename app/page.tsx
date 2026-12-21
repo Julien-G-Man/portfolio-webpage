@@ -18,9 +18,7 @@ export default function Home() {
       </Suspense>
       <Header />
       <Hero />
-      <ScrollReveal>
-        <About />
-      </ScrollReveal>
+      <About />
       <ScrollReveal>
         <FeaturedProjects />
       </ScrollReveal>

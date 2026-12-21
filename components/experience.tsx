@@ -1,6 +1,5 @@
 'use client'
 
-import { Briefcase } from 'lucide-react'
 
 const experiences = [
   {
@@ -51,10 +50,6 @@ export function Experience() {
       <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-12">
         {/* Left: stays in place while the roles scroll past */}
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-3 py-1">
-            <Briefcase size={16} className="text-accent" />
-            <span className="text-xs font-medium text-accent">Professional Journey</span>
-          </div>
           <h2 className="text-4xl font-bold leading-[1.05] text-foreground lg:text-6xl">Experience</h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/75">
             Where I&apos;ve put the work in: building AI systems in industry, leading product and engineering on a team, and growing through a hands-on AI/ML fellowship.

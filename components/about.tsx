@@ -1,173 +1,73 @@
 'use client'
 
-import Image from 'next/image'
-import { Award, GraduationCap, Users, TrendingUp, ExternalLink } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
+const statement =
+  "Two years turning curiosity into working AI: agents that use tools, retrieval that cites its sources, and the backends that keep them running. From Congo to Kumasi, studying Computer Science at KNUST as a Mastercard Foundation Scholar, and building for problems people actually face."
+
+const words = statement.split(' ')
+
+/**
+ * The statement is pinned while the visitor scrolls through a taller section,
+ * and its words light up one by one with scroll progress.
+ */
 export function About() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [lit, setLit] = useState(0)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setLit(words.length)
+      return
+    }
+
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const scrollable = section.offsetHeight - window.innerHeight
+      if (scrollable <= 0) return
+      const progress = Math.min(Math.max(-section.getBoundingClientRect().top / scrollable, 0), 1)
+      // Finish lighting a little before the pin releases, so the full text is readable for a moment.
+      setLit(Math.round(Math.min(progress / 0.85, 1) * words.length))
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
   return (
-    <section id="about" className="py-20 bg-secondary/30">
-      <div className="max-w-6xl mx-auto px-6 lg:px-12">
-        {/* Section Header */}
-        <div className="mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary rounded-full border border-border mb-4">
-            <GraduationCap size={16} className="text-accent" />
-            <span className="text-xs font-medium text-accent">About Me</span>
-          </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">Learning, Building, Shipping</h2>
+    <section id="about" ref={sectionRef} data-nav-dark className="relative h-[220vh] bg-[#1a1a1a]">
+      <div className="sticky top-0 flex h-screen items-center">
+        <div className="mx-auto w-full max-w-6xl px-6 lg:px-12">
+          <p className="sr-only">{statement}</p>
+          <p
+            aria-hidden="true"
+            className="max-w-5xl text-3xl font-semibold leading-[1.15] tracking-[-0.02em] sm:text-4xl lg:text-[3.4rem]"
+          >
+            {words.map((word, index) => (
+              <span
+                key={index}
+                className={`transition-colors duration-300 motion-reduce:transition-none ${
+                  index < lit ? 'text-white' : index < lit + 3 ? 'text-white/45' : 'text-white/20'
+                }`}
+              >
+                {word}{' '}
+              </span>
+            ))}
+          </p>
         </div>
-
-        {/* Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-          {/* Main Text */}
-          <div className="space-y-6 text-lg text-foreground/80 leading-relaxed">
-            <p>
-              I'm from the Republic of Congo, finished secondary school in Nigeria, and now study Computer Science at Kwame Nkrumah University of Science and Technology (KNUST), Ghana, as a Mastercard Foundation Scholar.
-            </p>
-            <p>
-              I started in backend engineering and moved into AI/ML, where I now focus on agents and retrieval systems: building them, and understanding the mathematics and computation underneath. I care most about technology that solves problems people actually face, especially in education, healthcare, and access to opportunity across Africa.
-            </p>
-            <p>
-              Outside of building, I run <span className="text-accent font-semibold">ValueNetwork</span>, a community sharing opportunities with students and builders, and <span className="text-accent font-semibold">Founderslens</span>, a TikTok page with insights from founders.
-            </p>
-            <div className="pt-2">
-              <p className="text-sm font-medium text-accent mb-3">Open to</p>
-              <div className="flex flex-wrap gap-x-5 gap-y-3">
-                {['AI/ML and agent projects', 'Backend engineering', 'Open source', 'Learning with others'].map((item) => (
-                  <span
-                    key={item}
-                    className="relative pl-3 text-sm font-medium text-foreground/75 before:absolute before:left-0 before:top-1/2 before:h-1 before:w-1 before:-translate-y-1/2 before:bg-accent"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Stats & Education */}
-          <div className="space-y-8">
-            {/* Quick Stats */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-background border border-border rounded-none p-6 hover:border-accent/50 transition-colors">
-                <p className="text-3xl font-bold text-accent mb-2">15+</p>
-                <p className="text-sm text-muted-foreground font-medium">Projects Built</p>
-              </div>
-              <div className="bg-background border border-border rounded-none p-6 hover:border-accent/50 transition-colors">
-                <p className="text-3xl font-bold text-accent mb-2">5+</p>
-                <p className="text-sm text-muted-foreground font-medium">Projects Deployed</p>
-              </div>
-              <div className="bg-background border border-border rounded-none p-6 hover:border-accent/50 transition-colors">
-                <p className="text-3xl font-bold text-accent mb-2">3</p>
-                <p className="text-sm text-muted-foreground font-medium">Live Products</p>
-              </div>
-              <div className="bg-background border border-border rounded-none p-6 hover:border-accent/50 transition-colors">
-                <p className="text-3xl font-bold text-accent mb-2">2</p>
-                <p className="text-sm text-muted-foreground font-medium">Years in Tech</p>
-              </div>
-            </div>
-
-            {/* Education */}
-            <div className="bg-background border border-border rounded-none p-8 space-y-6">
-              <h3 className="text-xl font-bold text-foreground flex items-center gap-2">
-                <Award size={24} className="text-accent" />
-                Education
-              </h3>
-
-              <div className="space-y-6">
-                <div className="pb-6 border-b border-border">
-                  <h4 className="text-lg font-bold text-foreground mb-1">BSc: Computer Science</h4>
-                  <p className="text-accent font-medium mb-2">Kwame Nkrumah University of Science and Technology</p>
-                  <p className="text-sm text-muted-foreground">2025  -  2028 | Kumasi, Ghana</p>
-                  <p className="text-sm text-muted-foreground mt-2"><span className="text-accent">Status:</span> Mastercard Foundation Scholar</p>
-                </div>
-
-                <div>
-                  <h4 className="text-lg font-bold text-foreground mb-1">W.A.S.S.C.E (Sciences)</h4>
-                  <p className="text-accent font-medium mb-2">Rochas Foundation College of Africa</p>
-                  <p className="text-sm text-muted-foreground">2017  -  2023 | Nigeria</p>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
-          {/* Beyond Code */}
-          <div className="mt-12 bg-background border border-border rounded-none p-8 space-y-6">
-            <h3 className="text-xl font-bold text-foreground">Beyond Code</h3>
-            <div className="grid gap-8 md:grid-cols-3">
-              <a
-                href="https://www.tiktok.com/@founderslens"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden border border-border bg-secondary">
-                  <Image
-                    src="/paystack_thumbnail.png"
-                    alt="Founderslens placeholder image"
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="pt-4">
-                  <div className="flex items-start justify-between gap-4">
-                    <p className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">Founderslens</p>
-                    <ExternalLink size={16} className="mt-1 flex-shrink-0 text-muted-foreground group-hover:text-accent transition-colors" />
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">TikTok - wisdom from top founders and builders</p>
-                </div>
-              </a>
-
-              <a
-                href="https://ngotgiants.buildscitech.com/what-we-do/impact-stories/julien-glory-manana"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden border border-border bg-secondary">
-                  <Image
-                    src="/ngot-medical-rag.png"
-                    alt="nGOT Giants Development Sprint placeholder image"
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="pt-4">
-                  <div className="flex items-start justify-between gap-4">
-                    <p className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">nGOT Giants Impact Story</p>
-                    <ExternalLink size={16} className="mt-1 flex-shrink-0 text-muted-foreground group-hover:text-accent transition-colors" />
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">Shipping a medical-literature RAG system through the Development Sprint</p>
-                </div>
-              </a>
-
-              <a
-                href="https://whatsapp.com/channel/0029Vb5ldB3GehEPpTk00Y0g"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden border border-border bg-secondary">
-                  <Image
-                    src="/valuenetwork_logo.png"
-                    alt="VALUENETWORK logo image"
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="pt-4">
-                  <div className="flex items-start justify-between gap-4">
-                    <p className="text-lg font-bold text-foreground group-hover:text-accent transition-colors">VALUENETWORK</p>
-                    <ExternalLink size={16} className="mt-1 flex-shrink-0 text-muted-foreground group-hover:text-accent transition-colors" />
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground">Community - opportunities, updates, and resources for students and builders</p>
-                </div>
-              </a>
-      
-            </div>
-          </div>
       </div>
     </section>
   )

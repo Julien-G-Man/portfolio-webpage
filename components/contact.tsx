@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Send, AlertCircle, CheckCircle, MessageCircle } from 'lucide-react';
+import { Mail, Send, AlertCircle, CheckCircle } from 'lucide-react';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -13,7 +13,7 @@ export default function Contact() {
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  const fieldClassName = 'w-full rounded-lg border border-border bg-secondary px-4 py-3 text-foreground placeholder-muted-foreground transition-all focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent';
+  const fieldClassName = 'w-full rounded-xl border border-border bg-secondary px-4 py-3 text-foreground placeholder-muted-foreground transition-all focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent';
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -63,17 +63,13 @@ export default function Contact() {
     <section id="contact" className="bg-background px-4 py-20 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary rounded-full border border-border mb-4">
-            <MessageCircle size={16} className="text-accent" />
-            <span className="text-xs font-medium text-accent">Let's Talk</span>
-          </div>
           <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">Get In Touch</h2>
           <p className="text-lg text-muted-foreground">Have a question or want to collaborate? I'd love to hear from you.</p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch">
           {/* Contact Info */}
-          <div className="flex h-full flex-col gap-6 rounded-none border border-border bg-secondary/30 p-6 sm:p-8">
+          <div className="flex h-full flex-col gap-6 rounded-2xl border border-border bg-secondary/30 p-6 sm:p-8">
             <div>
               <h3 className="mb-4 text-xl font-semibold text-foreground">Contact Information</h3>
               <div className="space-y-4">
@@ -89,7 +85,7 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="rounded-none border border-border/80 bg-background p-5">
+            <div className="rounded-xl border border-border/80 bg-background p-5">
               <h3 className="mb-3 text-xl font-semibold text-foreground">Let's Connect</h3>
               <p className="text-muted-foreground">
                 I'm always open to new opportunities, collaborations, and interesting conversations. 
@@ -97,7 +93,7 @@ export default function Contact() {
               </p>
             </div>
 
-            <div className="rounded-none border border-border/80 bg-background p-5">
+            <div className="rounded-xl border border-border/80 bg-background p-5">
               <h3 className="mb-3 text-xl font-semibold text-foreground">Roles I'm Open To</h3>
               <p className="mb-4 text-muted-foreground">
                 Especially interested in internships and trainee opportunities where I can contribute,
@@ -113,7 +109,7 @@ export default function Contact() {
           </div>
 
           {/* Contact Form */}
-          <div className="rounded-none border border-border bg-secondary/20 p-6 sm:p-8">
+          <div className="rounded-2xl border border-border bg-secondary/20 p-6 sm:p-8">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -199,7 +195,7 @@ export default function Contact() {
               <button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full rounded-none bg-accent px-6 py-3 font-semibold text-accent-foreground transition-colors hover:bg-yellow-500 disabled:bg-muted disabled:text-muted-foreground sm:w-auto"
+                className="w-full rounded-full bg-accent px-6 py-3 font-semibold text-accent-foreground transition-colors hover:bg-yellow-500 disabled:bg-muted disabled:text-muted-foreground sm:w-auto"
               >
                 <span className="inline-flex items-center justify-center gap-2">
                   <Send className="w-4 h-4" />

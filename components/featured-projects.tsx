@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Code2, ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef, useState, useEffect } from 'react'
 import { featuredProjects, type Project } from '@/lib/projects'
 
@@ -64,10 +64,6 @@ export function FeaturedProjects() {
       <div className="mx-auto px-6 lg:px-12">
         {/* Section Header */}
         <div className="mb-16 max-w-6xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary rounded-full border border-border mb-4">
-            <Code2 size={16} className="text-accent" />
-            <span className="text-xs font-medium text-accent">Featured Work</span>
-          </div>
           <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">Projects</h2>
           <p className="text-lg text-muted-foreground">Featured projects showcasing AI, backend and full-stack development</p>
         </div>
@@ -81,7 +77,7 @@ export function FeaturedProjects() {
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {featuredProjects.map((project) => (
-              <div key={project.slug} data-card className="flex-shrink-0 w-full md:w-1/2 flex">
+              <div key={project.slug} data-card className="flex flex-shrink-0 w-full md:w-[calc(50%-0.5rem)]">
                 <ProjectCard project={project} />
               </div>
             ))}
@@ -91,7 +87,7 @@ export function FeaturedProjects() {
           {showLeftBtn && (
             <button
               onClick={() => scroll('left')}
-              className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-none transition-all duration-300 shadow-lg"
+              className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-full transition-all duration-300 shadow-lg"
               aria-label="Scroll left"
             >
               <ChevronLeft size={24} />
@@ -101,7 +97,7 @@ export function FeaturedProjects() {
           {showRightBtn && (
             <button
               onClick={() => scroll('right')}
-              className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-none transition-all duration-300 shadow-lg"
+              className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-full transition-all duration-300 shadow-lg"
               aria-label="Scroll right"
             >
               <ChevronRight size={24} />
@@ -125,7 +121,7 @@ export function FeaturedProjects() {
           {showLeftBtn && (
             <button
               onClick={() => scroll('left')}
-              className="md:hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-none transition-all duration-300 shadow-lg"
+              className="md:hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-full transition-all duration-300 shadow-lg"
               aria-label="Scroll left"
             >
               <ChevronLeft size={20} />
@@ -135,7 +131,7 @@ export function FeaturedProjects() {
           {showRightBtn && (
             <button
               onClick={() => scroll('right')}
-              className="md:hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-none transition-all duration-300 shadow-lg"
+              className="md:hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-full transition-all duration-300 shadow-lg"
               aria-label="Scroll right"
             >
               <ChevronRight size={20} />
@@ -147,7 +143,7 @@ export function FeaturedProjects() {
         <div className="flex justify-center max-w-6xl mx-auto">
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-accent hover:bg-accent/90 text-background font-semibold rounded-none transition-all duration-300 hover:shadow-lg"
+            className="inline-flex items-center gap-2 px-8 py-3 bg-accent hover:bg-accent/90 text-background font-semibold rounded-full transition-all duration-300 hover:shadow-lg"
           >
             View Other Projects
             <ExternalLink size={18} />
@@ -160,7 +156,7 @@ export function FeaturedProjects() {
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="group relative w-full bg-background border border-border rounded-none overflow-hidden hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5 flex flex-col">
+    <div className="group relative w-full bg-background border border-border rounded-2xl overflow-hidden hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5 flex flex-col">
       {/* Project Image */}
       <div className="relative aspect-video md:aspect-[3/2] overflow-hidden bg-black">
         <Image
@@ -178,7 +174,7 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-10 h-10 bg-accent hover:bg-accent/90 text-background rounded-none transition-colors shadow-md"
+              className="inline-flex items-center justify-center w-10 h-10 bg-accent hover:bg-accent/90 text-background rounded-full transition-colors shadow-md"
               aria-label="GitHub"
             >
               <Github size={18} />
@@ -189,7 +185,7 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-10 h-10 bg-accent hover:bg-accent/90 text-background rounded-none transition-colors shadow-md"
+              className="inline-flex items-center justify-center w-10 h-10 bg-accent hover:bg-accent/90 text-background rounded-full transition-colors shadow-md"
               aria-label="Live Demo"
             >
               <ExternalLink size={18} />
