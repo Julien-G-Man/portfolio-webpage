@@ -40,7 +40,7 @@ function useScrollZoom() {
 
 const HEADLINE: { text: string; accent?: boolean }[] = [
   { text: 'I build AI ' },
-  { text: 'agents', accent: true },
+  { text: 'systems', accent: true },
   { text: ' that show their work.' }
 ]
 const HEADLINE_TEXT = HEADLINE.map((part) => part.text).join('')
