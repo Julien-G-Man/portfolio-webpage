@@ -25,6 +25,24 @@ type Project = {
 
 const projects: Project[] = [
   {
+    title: 'Keystone',
+    subtitle: 'Evidence-grounded knowledge infrastructure for AI agents',
+    category: 'AI/ML and Agents',
+    description: 'A document-grounded knowledge system that ingests documents, indexes them across lexical, vector, and graph stores, and serves retrieval through a FastAPI service and an MCP server. A bounded LangGraph agent gathers evidence and answers only with citations it can verify.',
+    technologies: ['Python', 'FastAPI', 'LangGraph', 'MCP', 'PostgreSQL', 'Qdrant', 'Neo4j', 'Redis', 'pgvector'],
+    highlights: [
+      'Hybrid BM25 + vector retrieval fused with Reciprocal Rank Fusion and cross-encoder reranking',
+      'Knowledge graph retrieval over entities and relationships stored in Neo4j',
+      'Bounded LangGraph agent with citation and claim verification before answering',
+      'Memory service with Redis for recent turns and pgvector for long-term memories',
+      'FastAPI and MCP interfaces, tested in GitHub Actions'
+    ],
+    links: {
+      github: 'https://github.com/Julien-G-Man/keystone',
+      live: '#'
+    }
+  },
+  {
     title: 'NanoNet',
     subtitle: 'Neural Network Framework from Scratch',
     category: 'AI/ML and Agents',
@@ -136,41 +154,25 @@ const projects: Project[] = [
       live: 'https://scholar-aid.netlify.app'
     }
   },
-  {
-    title: 'Tena AI',
-    subtitle: 'Conversational AI Backend',
-    category: 'LLM Tools',
-    description: 'Collaborated on the backend for a conversational AI platform with secure authentication and scalable architecture.',
-    technologies: ['Python', 'Flask', 'Azure OpenAI', 'PostgreSQL'],
-    highlights: [
-      'REST API with Flask for user management and auth',
-      'Async service for low-latency AI interactions',
-      'PostgreSQL with SQLAlchemy ORM',
-      'Role-based access control and session authentication'
-    ],
-    links: {
-      github: 'https://github.com/Julien-G-Man',
-      live: 'https://tenaai.vercel.app'
-    }
-  },
-  {
-    title: 'MoMoChat',
-    subtitle: 'MTN Mobile Money Congo - Internship Project',
-    category: 'Fintech',
-    description: 'Developed during my internship at MTN Mobile Money Congo, this prototype AI-powered customer-support assistant helps users access information about Mobile Money products and services. It covers approximately 15 product and service topics through intelligent information retrieval and contextual responses.',
-    technologies: ['AI Product Prototype', 'Information Retrieval', 'Contextual Responses'],
-    highlights: [
-      'Approximately 15 Mobile Money product and service topics',
-      'Intelligent information retrieval',
-      'Contextual responses for customer support',
-      'Collaborated with product, BI, and engineering teams on query coverage'
-    ],
-    links: {
-      github: '#',
-      live: '#'
-    },
-    githubLabel: 'GitHub Not Available'
-  },
+  // Hidden for now. Uncomment to show MoMoChat again (also in app/projects/[slug]/page.tsx).
+  // {
+  //   title: 'MoMoChat',
+  //   subtitle: 'MTN Mobile Money Congo - Internship Project',
+  //   category: 'Fintech',
+  //   description: 'Developed during my internship at MTN Mobile Money Congo, this prototype AI-powered customer-support assistant helps users access information about Mobile Money products and services. It covers approximately 15 product and service topics through intelligent information retrieval and contextual responses.',
+  //   technologies: ['AI Product Prototype', 'Information Retrieval', 'Contextual Responses'],
+  //   highlights: [
+  //     'Approximately 15 Mobile Money product and service topics',
+  //     'Intelligent information retrieval',
+  //     'Contextual responses for customer support',
+  //     'Collaborated with product, BI, and engineering teams on query coverage'
+  //   ],
+  //   links: {
+  //     github: '#',
+  //     live: '#'
+  //   },
+  //   githubLabel: 'GitHub Not Available'
+  // },
   {
     title: 'Python Developer Projects',
     subtitle: 'Practice Projects',
@@ -240,14 +242,14 @@ const projectSlug = (title: string) =>
   title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 const projectImages: Record<string, string> = {
+  Keystone: '/backend_dev.jpg',
   NanoNet: '/train-adam.jpg',
   '10-Day AI/ML Engineering & Agentic Systems Sprint': '/agent-right.jpeg',
   Ocasia: '/ai-tutor.jpg',
   VeriMed: '/drugs-on-desk.jpg',
   'Tool-Augmented Chatbot': '/server.jpg',
   ScholarAid: '/fulbright_students.jpg',
-  'Tena AI': '/ai_silicon.jpg',
-  'MoMoChat': '/momochat_illustration.png',
+  // 'MoMoChat': '/momochat_illustration.png',
   'Python Developer Projects': '/python-code.jpg',
   'AI/ML Engineering Journey': '/simple_neural_net.jpg',
   'Multiagent Software Build Team': '/agent-runner.jpeg',

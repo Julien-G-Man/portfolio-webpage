@@ -6,7 +6,44 @@ import { notFound } from 'next/navigation'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 
-const projectPages = {
+type ProjectDiagram = {
+  /** Path under /public, e.g. '/diagrams/keystone.svg'. */
+  src: string
+  /** Describes what the diagram shows, for screen readers. */
+  alt: string
+  /** Optional narrower version shown below the md breakpoint. */
+  mobileSrc?: string
+  caption?: string
+}
+
+type ProjectPage = {
+  title: string
+  category: string
+  date: string
+  image: string
+  summary: string
+  description: string
+  highlights: string[]
+  technologies: string[]
+  github: string
+  live: string
+  /** Add this to a project to show an Architecture section on its page. */
+  diagram?: ProjectDiagram
+}
+
+const projectPages: Record<string, ProjectPage> = {
+  keystone: {
+    title: 'Keystone',
+    category: 'AI/ML and Agents',
+    date: 'November 2026 - Present',
+    image: '/backend_dev.jpg',
+    summary: 'Evidence-grounded knowledge infrastructure for AI agents: document ingestion, hybrid and graph retrieval, and a bounded agent that answers with verified citations.',
+    description: 'Keystone gives AI agents access to knowledge they can retrieve, trace, and verify instead of relying on what a model remembers. It parses documents with Docling, chunks and indexes them across lexical, vector, and graph stores, and exposes retrieval through a FastAPI service and an MCP server. A LangGraph agent selects between hybrid search and knowledge-graph search, collects evidence, and then passes its draft through a finalization stage that checks every citation against the retrieved chunk IDs and rejects unsupported claims, abstaining when the evidence does not support an answer.',
+    highlights: ['Hybrid retrieval: BM25 on PostgreSQL/ParadeDB plus Qdrant vector search, fused with Reciprocal Rank Fusion and reranked by a cross-encoder', 'Knowledge graph of entities and relationships extracted at ingestion and stored in Neo4j with links back to source chunks', 'Bounded LangGraph agent: five decisions by default, repeated tool calls with the same query rejected', 'Answer finalization that verifies citations and claims against retrieved evidence, with abstention', 'Memory service with Redis for recent conversation turns and pgvector for long-term memories', 'Exposed through both a FastAPI API and an MCP server, with tests running in GitHub Actions'],
+    technologies: ['Python', 'FastAPI', 'LangGraph', 'LangChain', 'MCP', 'Docling', 'PostgreSQL', 'ParadeDB', 'Qdrant', 'Neo4j', 'Redis', 'pgvector', 'Sentence Transformers', 'OpenAI', 'Ollama', 'Docker', 'pytest'],
+    github: 'https://github.com/Julien-G-Man/keystone',
+    live: '#'
+  },
   nanonet: {
     title: 'NanoNet',
     category: 'AI/ML and Agents',
@@ -79,30 +116,19 @@ const projectPages = {
     github: 'https://github.com/Julien-G-Man/ScholarAid',
     live: 'https://scholar-aid.netlify.app'
   },
-  'tena-ai': {
-    title: 'Tena AI',
-    category: 'LLM Tools',
-    date: 'January 2026',
-    image: '/ai-tutor.jpg',
-    summary: 'A conversational AI platform providing women rights education and emotional support to women and children',
-    description: 'I collaborated on the backend for Tena AI, contributing to API design, user management, authentication, and the foundation for scalable AI interactions.',
-    highlights: ['Flask REST API for users and authentication', 'Async service for low-latency interactions', 'PostgreSQL with SQLAlchemy ORM', 'Role-based access control and session authentication'],
-    technologies: ['Python', 'Flask', 'Azure OpenAI', 'PostgreSQL'],
-    github: 'https://github.com/Julien-G-Man',
-    live: 'https://tenaai.vercel.app'
-  },
-  'customer-support-chatbot': {
-    title: 'MoMoChat',
-    category: 'Fintech',
-    date: 'November 2025',
-    image: '/momochat_illustration.png',
-    summary: 'A prototype AI-powered customer-support assistant built during my MTN Mobile Money Congo internship.',
-    description: 'The assistant helps users access information about Mobile Money products and services by combining intelligent information retrieval with contextual responses across approximately 15 product and service topics.',
-    highlights: ['Coverage for approximately 15 product and service topics', 'Information retrieval and contextual responses', 'Prototype focused on a practical customer-support problem', 'Cross-functional work with product, BI, and engineering teams'],
-    technologies: ['AI Product Prototype', 'Information Retrieval', 'Contextual Responses'],
-    github: '#',
-    live: '#'
-  },
+  // Hidden for now. Uncomment to show MoMoChat again (also in app/projects/page.tsx).
+  // 'customer-support-chatbot': {
+  //   title: 'MoMoChat',
+  //   category: 'Fintech',
+  //   date: 'November 2025',
+  //   image: '/momochat_illustration.png',
+  //   summary: 'A prototype AI-powered customer-support assistant built during my MTN Mobile Money Congo internship.',
+  //   description: 'The assistant helps users access information about Mobile Money products and services by combining intelligent information retrieval with contextual responses across approximately 15 product and service topics.',
+  //   highlights: ['Coverage for approximately 15 product and service topics', 'Information retrieval and contextual responses', 'Prototype focused on a practical customer-support problem', 'Cross-functional work with product, BI, and engineering teams'],
+  //   technologies: ['AI Product Prototype', 'Information Retrieval', 'Contextual Responses'],
+  //   github: '#',
+  //   live: '#'
+  // },
   'python-developer-projects': {
     title: 'Python Developer Projects',
     category: 'Practice Projects',
@@ -139,13 +165,13 @@ const projectPages = {
     github: 'https://github.com/Julien-G-Man/ai-ml-engineering/tree/main/projects/multi_agent_software_build_team',
     live: '#'
   }
-} as const
+}
 
-const projectAliases = {
+const projectAliases: Record<string, string> = {
   'ai-engineering-journey': 'ai-ml-engineering-journey',
-  'momochat': 'customer-support-chatbot',
+  // 'momochat': 'customer-support-chatbot',
   'multi-agent-software-build-team': 'multiagent-software-build-team'
-} as const
+}
 
 export function generateStaticParams() {
   return [...Object.keys(projectPages), ...Object.keys(projectAliases)].map((slug) => ({ slug }))
@@ -153,8 +179,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const canonicalSlug = projectAliases[slug as keyof typeof projectAliases] ?? slug
-  const project = projectPages[canonicalSlug as keyof typeof projectPages]
+  const canonicalSlug = projectAliases[slug] ?? slug
+  const project = projectPages[canonicalSlug]
 
   if (!project) {
     return {}
@@ -194,8 +220,8 @@ function getRelatedProjects(currentSlug: string) {
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const canonicalSlug = projectAliases[slug as keyof typeof projectAliases] ?? slug
-  const project = projectPages[canonicalSlug as keyof typeof projectPages]
+  const canonicalSlug = projectAliases[slug] ?? slug
+  const project = projectPages[canonicalSlug]
 
   if (!project) notFound()
 
@@ -250,6 +276,23 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               </div>
             </div>
           </div>
+
+          {project.diagram && (
+            <div className="border-b border-border py-16">
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-accent">System design</p>
+              <h3 className="text-3xl font-bold text-foreground">Architecture</h3>
+              <figure className="mt-8">
+                <a href={project.diagram.src} target="_blank" rel="noopener noreferrer" className="block overflow-x-auto border border-border bg-secondary/30 p-4 md:p-8">
+                  <picture>
+                    {project.diagram.mobileSrc && <source media="(min-width: 768px)" srcSet={project.diagram.src} />}
+                    {/* eslint-disable-next-line @next/next/no-img-element -- SVG diagrams need no optimisation */}
+                    <img src={project.diagram.mobileSrc ?? project.diagram.src} alt={project.diagram.alt} className="mx-auto h-auto w-full max-w-5xl" loading="lazy" />
+                  </picture>
+                </a>
+                {project.diagram.caption && <figcaption className="mt-4 text-sm leading-relaxed text-muted-foreground">{project.diagram.caption}</figcaption>}
+              </figure>
+            </div>
+          )}
 
           <div className="grid gap-10 border-b border-border py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <div>
