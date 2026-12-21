@@ -6,29 +6,43 @@ import { useRef, useState, useEffect } from 'react'
 
 const skillCategories = [
   {
-    category: 'Languages',
-    skills: ['Python', 'Java', 'JavaScript', 'C++', 'SQL'],
-    color: 'from-blue-500 to-blue-600',
-    mastered: false,
-    image: '/python-code.jpg'
-  },
-  {
-    category: 'AI / ML',
-    skills: ['NumPy', 'scikit-learn', 'Embeddings', 'RAG', 'Semantic Retrieval', 'LLM Agents & Tool Calling', 'LangChain', 'Pinecone / ChromaDB', 'MLflow', 'OpenAI API', 'Claude'],
+    category: 'LLMs & Agents',
+    skills: ['LLMs', 'Ollama (local models)', 'LangChain / LangGraph', 'MCP', 'Tool Calling', 'Structured Output'],
     color: 'from-cyan-500 to-cyan-600',
     mastered: false,
     image: '/server.jpg'
   },
   {
-    category: 'Software Engineering',
-    skills: ['FastAPI', 'Django', 'Django REST Framework', 'REST APIs', 'PostgreSQL', 'SQLAlchemy', 'Redis', 'Pydantic', 'WebSockets'],
+    category: 'Retrieval & Knowledge',
+    skills: ['RAG', 'Hybrid Search (BM25 + Vectors)', 'Rank Fusion & Reranking', 'Embeddings / Sentence Transformers', 'Qdrant', 'pgvector', 'Pinecone', 'Neo4j Knowledge Graphs', 'Docling'],
+    color: 'from-violet-500 to-violet-600',
+    mastered: false,
+    image: '/keystone-code.jpg'
+  },
+  {
+    category: 'Machine Learning',
+    skills: ['NumPy', 'pandas', 'scikit-learn', 'Hugging Face Transformers', 'PyTorch (fine-tuning)', 'LoRA / QLoRA', 'MLflow', 'Backprop & Autodiff from Scratch'],
+    color: 'from-amber-500 to-amber-600',
+    mastered: false,
+    image: '/mlp-train.jpg'
+  },
+  {
+    category: 'Backend & Data',
+    skills: ['FastAPI', 'Django / DRF', 'Spring Boot', 'PostgreSQL', 'Redis', 'SQLAlchemy', 'Pydantic', 'WebSockets'],
     color: 'from-pink-500 to-pink-600',
     mastered: false,
     image: '/ai_silicon.jpg'
   },
   {
+    category: 'Languages',
+    skills: ['Python', 'Java', 'C++', 'SQL', 'JavaScript'],
+    color: 'from-blue-500 to-blue-600',
+    mastered: false,
+    image: '/python-code.jpg'
+  },
+  {
     category: 'DevOps & Tools',
-    skills: ['Git', 'GitHub', 'Docker', 'pytest', 'GitHub Actions', 'Poetry', 'Postman'],
+    skills: ['Git', 'GitHub Actions', 'Docker', 'pytest', 'uv / Poetry'],
     color: 'from-green-500 to-green-600',
     mastered: false,
     image: '/github-profile.jpg'
@@ -95,7 +109,7 @@ export function Skills() {
               <div
                 key={index}
                 data-skill-card
-                className="group/card relative min-h-[340px] min-w-[280px] md:min-w-0 md:flex-1 flex-shrink-0 border rounded-none p-6 hover:border-accent/50 transition-all duration-300 overflow-hidden"
+                className="group/card relative min-h-[380px] min-w-[280px] md:min-w-[300px] md:flex-1 flex-shrink-0 border rounded-none p-6 hover:border-accent/50 transition-all duration-300 overflow-hidden"
               >
                 <Image
                   src={category.image}
@@ -103,12 +117,12 @@ export function Skills() {
                   fill
                   className="object-cover object-center transition-transform duration-500 group-hover/card:scale-105"
                 />
-                <div className="absolute inset-0 bg-black/55 group-hover/card:bg-black/45 transition-colors duration-300" />
+                <div className="absolute inset-0 bg-black/70 group-hover/card:bg-black/60 transition-colors duration-300" />
                 <div className="absolute inset-0 bg-gradient-to-br from-black/20 via-black/35 to-black/65" />
 
                 <div className="relative z-10 flex h-full flex-col justify-between">
                   <div className="flex items-center justify-between gap-2 mb-6">
-                    <h3 className="inline-flex items-center rounded-full bg-white px-5 py-2 text-sm font-extrabold uppercase tracking-[0.2em] text-red-700 shadow-sm">
+                    <h3 className="inline-flex items-center whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-extrabold uppercase tracking-[0.12em] text-red-700 shadow-sm">
                       {category.category}
                     </h3>
                     {category.mastered && (

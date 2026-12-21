@@ -8,24 +8,26 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Julien Glory Manana | AI/ML & Software Engineering',
-  description: 'Portfolio of Julien Glory Manana, a KNUST Computer Science student exploring Artificial Intelligence, Machine Learning, and software engineering through practical projects.',
+  title: 'Julien Glory Manana | AI/ML and Agents',
+  description: 'Portfolio of Julien Glory Manana, a KNUST Computer Science student building AI/ML and agent systems: retrieval-grounded LLM agents, knowledge infrastructure, and the backends behind them.',
   keywords: [
     'Julien Glory Manana',
     'Julien Manana',
-    'Julien Glory',
-    'Python backend developer',
-    'Artificial Intelligence',
-    'Machine Learning',
-    'software engineering',
-    'Full-stack developer',
-    'software engineer',
+    'AI/ML engineer',
+    'AI agents',
+    'LLM agents',
+    'agentic systems',
+    'retrieval-augmented generation',
+    'RAG',
+    'LangGraph',
+    'Model Context Protocol',
+    'machine learning',
+    'Python',
     'KNUST computer science',
-    'Ghana tech',
-    'Africa developer',
+    'Ghana',
+    'Africa',
     'portfolio',
   ],
-  generator: 'v0.app',
   metadataBase: new URL('https://juliengmanana.netlify.app'),
   alternates: {
     canonical: 'https://juliengmanana.netlify.app',
@@ -45,8 +47,8 @@ export const metadata: Metadata = {
     google: 'SY98vlwn2xMG5dhZ61WUn_PfjzEX4VSXU48Beo-nDpU',
   },
   openGraph: {
-    title: 'Julien Glory Manana | AI/ML & Software Engineering',
-    description: 'AI/ML and software engineering projects by a KNUST Computer Science student.',
+    title: 'Julien Glory Manana | AI/ML and Agents',
+    description: 'AI/ML and agent projects by a KNUST Computer Science student.',
     url: 'https://juliengmanana.netlify.app',
     siteName: 'Julien Glory Manana - Portfolio',
     type: 'website',
@@ -55,15 +57,15 @@ export const metadata: Metadata = {
         url: '/og-image.jpg',
         width: 1200,
         height: 630,
-        alt: 'Julien Glory Manana - Python Backend Developer',
+        alt: 'Julien Glory Manana - AI/ML and Agents',
       },
     ],
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Julien Glory Manana | AI/ML & Software Engineering',
-    description: 'Exploring intelligent systems and building practical software.',
+    title: 'Julien Glory Manana | AI/ML and Agents',
+    description: 'Building AI/ML and agent systems grounded in evidence.',
     creator: '@julien_g_manana',
     images: ['/og-image.jpg'],
   },
@@ -106,8 +108,8 @@ export default function RootLayout({
         "https://instagram.com/julien_g_manana",
         "https://facebook.com/julien.g.manana"
       ],
-      jobTitle: "AI/ML and Software Engineering Student",
-      description: "Computer Science student at KNUST exploring Artificial Intelligence, Machine Learning, and software engineering.",
+      jobTitle: "AI/ML and Agents Engineer",
+      description: "Computer Science student at KNUST building AI/ML and agent systems: retrieval-grounded LLM agents, knowledge infrastructure, and the backends behind them.",
       worksFor: {
         "@type": "Organization",
         name: "Freelance / Self-employed"
@@ -118,8 +120,9 @@ export default function RootLayout({
         sameAs: "https://www.knust.edu.gh"
       },
       knowsAbout: [
-        "Python", "Backend Development", "Artificial Intelligence", "Machine Learning",
-        "Deep Learning", "Computer Vision", "Software Engineering", "REST APIs", "KNUST"
+        "Artificial Intelligence", "Machine Learning", "Large Language Models", "AI Agents",
+        "Retrieval-Augmented Generation", "Knowledge Graphs", "Model Context Protocol",
+        "LangGraph", "Python", "Backend Development"
       ],
       nationality: "Congolese",
       workLocation: {
@@ -132,7 +135,7 @@ export default function RootLayout({
       "@type": "WebSite",
       name: "Julien Glory Manana - Developer Portfolio",
       url: "https://juliengmanana.netlify.app",
-      description: "Portfolio of Julien Glory Manana - AI/ML and software engineering projects",
+      description: "Portfolio of Julien Glory Manana - AI/ML and agent projects",
       creator: {
         "@type": "Person",
         name: "Julien Glory Manana"
@@ -156,11 +159,6 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
           />
         ))}
-        {/* additional meta tags for SEO */}
-        <meta
-          name="keywords"
-          content="Julien Glory Manana, Python developer, AI developer, backend developer, software engineer, KNUST, Computer Science, LLM integration, Ghana developer, Africa tech, nGOT Giants, developer portfolio"
-        />
         <meta name="author" content="Julien Glory Manana" />
       </head>
       <body className="font-sans antialiased">

@@ -36,7 +36,7 @@ export function About() {
             <div className="pt-2">
               <p className="text-sm font-medium text-accent mb-3">Open to</p>
               <div className="flex flex-wrap gap-x-5 gap-y-3">
-                {['AI/ML projects', 'Software engineering', 'Open source', 'Learning with others'].map((item) => (
+                {['AI/ML and agent projects', 'Backend engineering', 'Open source', 'Learning with others'].map((item) => (
                   <span
                     key={item}
                     className="relative pl-3 text-sm font-medium text-foreground/75 before:absolute before:left-0 before:top-1/2 before:h-1 before:w-1 before:-translate-y-1/2 before:bg-accent"
@@ -61,11 +61,11 @@ export function About() {
                 <p className="text-sm text-muted-foreground font-medium">Projects Deployed</p>
               </div>
               <div className="bg-background border border-border rounded-none p-6 hover:border-accent/50 transition-colors">
-                <p className="text-3xl font-bold text-accent mb-2">15+</p>
-                <p className="text-sm text-muted-foreground font-medium">Tools & Skills</p>
+                <p className="text-3xl font-bold text-accent mb-2">2026</p>
+                <p className="text-sm text-muted-foreground font-medium">Enactus National Champions</p>
               </div>
               <div className="bg-background border border-border rounded-none p-6 hover:border-accent/50 transition-colors">
-                <p className="text-3xl font-bold text-accent mb-2">1.7</p>
+                <p className="text-3xl font-bold text-accent mb-2">2</p>
                 <p className="text-sm text-muted-foreground font-medium">Years in Tech</p>
               </div>
             </div>

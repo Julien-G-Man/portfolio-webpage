@@ -53,7 +53,7 @@ export function Hero() {
                 <div className="w-1 h-6 bg-accent dark:bg-yellow-300 rounded-full flex-shrink-0 mt-1" />
                 <div>
                   <p className="text-muted-foreground">Focus</p>
-                  <p className="font-medium text-white">AI/ML & Software</p>
+                  <p className="font-medium text-white">AI/ML and Agents</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -71,7 +71,7 @@ export function Hero() {
                 onClick={() => scrollToSection('projects')}
                 className="inline-flex w-full sm:w-auto justify-center items-center gap-2 px-6 py-3 bg-accent dark:bg-yellow-300 text-white dark:text-black font-medium rounded-none transition-colors group hero-btn"
               >
-                See Case Studies
+                See Projects
                 <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
               </button>
               <a
