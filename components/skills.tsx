@@ -1,173 +1,204 @@
 'use client'
 
 import Image from 'next/image'
-import { Zap, ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef, useState, useEffect } from 'react'
+import { Zap } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
-const skillCategories = [
+type SkillCategory = {
+  /** Short red label above the title. */
+  kicker: string
+  category: string
+  skills: string[]
+  image: string
+}
+
+const skillCategories: SkillCategory[] = [
   {
+    kicker: 'Agents',
     category: 'LLMs & Agents',
     skills: ['LLMs', 'Ollama (local models)', 'LangChain / LangGraph', 'MCP', 'Tool Calling', 'Structured Output'],
-    color: 'from-cyan-500 to-cyan-600',
-    mastered: false,
     image: '/server.jpg'
   },
   {
+    kicker: 'Retrieval',
     category: 'Retrieval & Knowledge',
     skills: ['RAG', 'Hybrid Search (BM25 + Vectors)', 'Rank Fusion & Reranking', 'Embeddings / Sentence Transformers', 'Qdrant', 'pgvector', 'Pinecone', 'Neo4j Knowledge Graphs', 'Docling'],
-    color: 'from-violet-500 to-violet-600',
-    mastered: false,
     image: '/keystone-code.jpg'
   },
   {
+    kicker: 'Models',
     category: 'Machine Learning',
     skills: ['NumPy', 'pandas', 'scikit-learn', 'Hugging Face Transformers', 'PyTorch (fine-tuning)', 'LoRA / QLoRA', 'MLflow', 'Backprop & Autodiff from Scratch'],
-    color: 'from-amber-500 to-amber-600',
-    mastered: false,
     image: '/mlp-train.jpg'
   },
   {
+    kicker: 'Backend',
     category: 'Backend & Data',
     skills: ['FastAPI', 'Django / DRF', 'Spring Boot', 'PostgreSQL', 'Redis', 'SQLAlchemy', 'Pydantic', 'WebSockets'],
-    color: 'from-pink-500 to-pink-600',
-    mastered: false,
     image: '/ai_silicon.jpg'
   },
   {
+    kicker: 'Code',
     category: 'Languages',
     skills: ['Python', 'Java', 'C++', 'SQL', 'JavaScript'],
-    color: 'from-blue-500 to-blue-600',
-    mastered: false,
     image: '/python-code.jpg'
   },
   {
+    kicker: 'Ship',
     category: 'DevOps & Tools',
     skills: ['Git', 'GitHub Actions', 'Docker', 'pytest', 'uv / Poetry'],
-    color: 'from-green-500 to-green-600',
-    mastered: false,
     image: '/github-profile.jpg'
   }
 ]
 
-export function Skills() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const leftBtnRef = useRef<HTMLButtonElement>(null)
-  const rightBtnRef = useRef<HTMLButtonElement>(null)
-  const [showLeftBtn, setShowLeftBtn] = useState(false)
-  const [showRightBtn, setShowRightBtn] = useState(true)
+const count = skillCategories.length
 
-  const scroll = (direction: 'left' | 'right') => {
-    if (!containerRef.current) return
-    const cards = containerRef.current.querySelectorAll('[data-skill-card]')
-    const cardWidth = cards[0] ? (cards[0] as HTMLElement).clientWidth : Math.floor(containerRef.current.clientWidth / 3)
-    
-    if (direction === 'right') {
-      containerRef.current.scrollBy({ left: cardWidth, behavior: 'smooth' })
-    } else {
-      containerRef.current.scrollBy({ left: -cardWidth, behavior: 'smooth' })
-    }
-  }
+const number = (index: number) => `${String(index + 1).padStart(2, '0')}.`
+
+/**
+ * On md+ screens the section is several screens tall and its content is pinned.
+ * Scrolling down through it opens each panel in turn, left to right; once the
+ * last panel is open, the page carries on scrolling. Phones get stacked cards.
+ */
+export function Skills() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [active, setActive] = useState(0)
 
   useEffect(() => {
-    const container = containerRef.current
-    if (!container) return
+    const section = sectionRef.current
+    if (!section) return
 
-    const updateButtons = () => {
-      setShowLeftBtn(container.scrollLeft > 0)
-      setShowRightBtn(
-        container.scrollLeft < container.scrollWidth - container.clientWidth - 10
-      )
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const scrollable = section.offsetHeight - window.innerHeight
+      if (scrollable <= 0) return
+      const progress = -section.getBoundingClientRect().top / scrollable
+      const index = Math.floor(Math.min(Math.max(progress, 0), 0.9999) * count)
+      setActive(index)
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
     }
 
-    container.addEventListener('scroll', updateButtons)
-    updateButtons()
-
-    return () => container.removeEventListener('scroll', updateButtons)
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(frame)
+    }
   }, [])
 
+  // Clicking a panel scrolls to the point where that panel is open, so scroll stays the only driver.
+  const scrollToPanel = (index: number) => {
+    const section = sectionRef.current
+    if (!section) return
+    const scrollable = section.offsetHeight - window.innerHeight
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top: sectionTop + (scrollable * (index + 0.5)) / count, behavior: 'smooth' })
+  }
+
   return (
-    <section id="skills" className="py-20 bg-background">
-      <div className="mx-auto px-6 lg:px-12">
-        {/* Section Header */}
-        <div className="mb-16 max-w-6xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary rounded-full border border-border mb-4">
-            <Zap size={16} className="text-accent" />
-            <span className="text-xs font-medium text-accent">Technical Arsenal</span>
+    <section id="skills" ref={sectionRef} className="bg-background md:h-[430vh]">
+      <div className="py-20 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-center md:py-0 md:pt-20">
+        <div className="mx-auto w-full max-w-6xl px-6 lg:px-12">
+          {/* Section Header */}
+          <div className="mb-12 md:mb-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary rounded-full border border-border mb-4">
+              <Zap size={16} className="text-accent" />
+              <span className="text-xs font-medium text-accent">Technical Arsenal</span>
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">Skills & Tools</h2>
+            <p className="text-lg text-muted-foreground">What I've picked up so far, and keep adding to</p>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">Skills & Tools</h2>
-          <p className="text-lg text-muted-foreground">What I've picked up so far, and keep adding to</p>
-        </div>
 
-        {/* Skills Horizontal Scroll Container */}
-        <div className="relative group">
-          <div
-            ref={containerRef}
-            className="flex gap-6 overflow-x-auto scroll-smooth pb-4 px-6 lg:px-12"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {skillCategories.map((category, index) => (
-              <div
-                key={index}
-                data-skill-card
-                className="group/card relative min-h-[380px] min-w-[280px] md:min-w-[300px] md:flex-1 flex-shrink-0 border rounded-none p-6 hover:border-accent/50 transition-all duration-300 overflow-hidden"
-              >
-                <Image
-                  src={category.image}
-                  alt={`${category.category} background`}
-                  fill
-                  className="object-cover object-center transition-transform duration-500 group-hover/card:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/70 group-hover/card:bg-black/60 transition-colors duration-300" />
-                <div className="absolute inset-0 bg-gradient-to-br from-black/20 via-black/35 to-black/65" />
+          {/* Desktop: scroll-driven panels */}
+          <div className="hidden h-[min(58vh,540px)] min-h-[380px] gap-3 md:flex">
+            {skillCategories.map((item, index) => {
+              const isActive = index === active
+              return (
+                <button
+                  key={item.category}
+                  type="button"
+                  onClick={() => scrollToPanel(index)}
+                  aria-expanded={isActive}
+                  className={`group relative min-w-0 basis-0 overflow-hidden border text-left transition-[flex-grow,border-color] duration-500 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    isActive ? 'grow-[5] border-accent/60' : 'grow border-border'
+                  }`}
+                >
+                  <Image src={item.image} alt="" fill sizes="(min-width: 768px) 50vw, 1px" className="object-cover" />
+                  <div className={`absolute inset-0 transition-colors duration-500 ${isActive ? 'bg-black/65' : 'bg-black/80'}`} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-                <div className="relative z-10 flex h-full flex-col justify-between">
-                  <div className="flex items-center justify-between gap-2 mb-6">
-                    <h3 className="inline-flex items-center whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-extrabold uppercase tracking-[0.12em] text-red-700 shadow-sm">
-                      {category.category}
-                    </h3>
-                    {category.mastered && (
-                      <span className="px-2 py-1 text-xs font-bold text-white bg-white/15 rounded border border-white/20 backdrop-blur-sm">
-                        Mastered
-                      </span>
-                    )}
+                  <span
+                    className={`absolute left-4 top-4 font-light leading-none text-white/85 transition-[font-size] duration-500 motion-reduce:transition-none lg:left-5 lg:top-5 ${
+                      isActive ? 'text-5xl lg:text-6xl' : 'text-3xl lg:text-4xl'
+                    }`}
+                  >
+                    {number(index)}
+                  </span>
+
+                  {/* Collapsed: title runs bottom to top so it fits a narrow panel */}
+                  <div
+                    aria-hidden="true"
+                    className={`absolute bottom-5 left-1/2 flex -translate-x-1/2 rotate-180 items-center gap-3 whitespace-nowrap transition-opacity duration-300 [writing-mode:vertical-rl] motion-reduce:transition-none ${
+                      isActive ? 'opacity-0' : 'opacity-100 delay-200'
+                    }`}
+                  >
+                    <span className="text-lg font-bold text-white">{item.category}</span>
+                    <span className="text-xs font-bold uppercase tracking-[0.18em] text-accent">{item.kicker}</span>
                   </div>
 
-                  <div className="space-y-3">
-                    {category.skills.map((skill, idx) => (
-                      <div key={idx} className="flex items-center gap-3">
-                        <div className="w-2 h-2 bg-accent rounded-full flex-shrink-0" />
-                        <span className="text-white/90 font-medium drop-shadow-sm">{skill}</span>
-                      </div>
+                  {/* Open: title and skills */}
+                  <div
+                    className={`absolute bottom-0 left-0 w-[min(100%,36rem)] min-w-[24rem] p-5 transition-opacity duration-300 motion-reduce:transition-none lg:p-6 ${
+                      isActive ? 'opacity-100 delay-200' : 'pointer-events-none opacity-0'
+                    }`}
+                  >
+                    <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-accent">{item.kicker}</p>
+                    <h3 className="text-2xl font-bold leading-tight text-white lg:text-3xl">{item.category}</h3>
+                    <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2">
+                      {item.skills.map((skill) => (
+                        <li key={skill} className="flex items-start gap-2 text-sm font-medium text-white/90">
+                          <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 bg-accent" />
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Mobile: stacked cards */}
+          <div className="space-y-4 md:hidden">
+            {skillCategories.map((item, index) => (
+              <div key={item.category} className="relative overflow-hidden border border-border p-6">
+                <Image src={item.image} alt="" fill sizes="100vw" className="object-cover" />
+                <div className="absolute inset-0 bg-black/75" />
+                <div className="relative">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <div>
+                      <p className="mb-1 text-xs font-bold uppercase tracking-[0.18em] text-accent">{item.kicker}</p>
+                      <h3 className="text-2xl font-bold text-white">{item.category}</h3>
+                    </div>
+                    <span className="text-4xl font-light text-white/70">{number(index)}</span>
+                  </div>
+                  <ul className="mt-5 space-y-2">
+                    {item.skills.map((skill) => (
+                      <li key={skill} className="flex items-start gap-2 text-sm font-medium text-white/90">
+                        <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 bg-accent" />
+                        {skill}
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
             ))}
           </div>
-
-          {/* Left Button */}
-          {showLeftBtn && (
-            <button
-              ref={leftBtnRef}
-              onClick={() => scroll('left')}
-              className="absolute left-0 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-none transition-all duration-300 shadow-lg"
-              aria-label="Scroll left"
-            >
-              <ChevronLeft size={24} />
-            </button>
-          )}
-
-          {/* Right Button */}
-          {showRightBtn && (
-            <button
-              ref={rightBtnRef}
-              onClick={() => scroll('right')}
-              className="absolute right-0 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-none transition-all duration-300 shadow-lg"
-              aria-label="Scroll right"
-            >
-              <ChevronRight size={24} />
-            </button>
-          )}
         </div>
       </div>
     </section>

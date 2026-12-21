@@ -9,7 +9,7 @@ const experiences = [
     period: '08/2026  -  Present',
     location: 'Kumasi, Ghana',
     description: 'Leading product and technical development of an accessible educational platform for Deaf and hard-of-hearing students. The work combines accessible learning materials, sign-language learning support, AI-powered tutoring, and a focus on educational inclusion.',
-    highlights: ['Technical Leadership', 'Product Leadership', 'Accessible EdTech', 'Sign-Language Learning', 'AI Tutoring', 'Educational Inclusion', 'Enactus KNUST National Champion']
+    highlights: ['Technical Leadership', 'Product Leadership', 'Accessible EdTech', 'Sign-Language Learning', 'AI Tutoring', 'Educational Inclusion']
   },
   {
     title: 'AI/ML Engineering Fellow',
@@ -20,19 +20,19 @@ const experiences = [
     highlights: ['RAG', 'Semantic Retrieval', 'Recommendation Systems', 'Intelligent Agents', 'LoRA & QLoRA', 'Applied Machine Learning', 'Software Engineering']
   },
   {
-    title: 'Intern',
+    title: 'Product Engineering Intern',
     company: 'MTN Mobile Money Congo B.',
     period: '11/2025  -  12/2025',
     location: 'Brazzaville, Republic of Congo',
-    description: 'Developed a prototype AI-powered customer-support assistant to help users access information about Mobile Money products and services. The work combined intelligent information retrieval with contextual responses across approximately 15 product and service topics.',
-    highlights: ['AI Product Prototype', 'Customer Support', 'Information Retrieval', 'Contextual Responses', 'Mobile Money', 'Cross-functional Collaboration']
+    description: 'Initiated and built a proof-of-concept AI customer-support agent covering 15 MoMo service domains, securing stakeholder buy-in for automated support. Designed a hybrid dense and sparse retrieval pipeline to ground LLM answers in internal documentation, and built async API endpoints with concurrency controls. Worked with product, BI, and operations teams to evaluate and test products in development.',
+    highlights: ['AI Support Agent', 'Hybrid Retrieval', 'LLM Grounding', 'Async APIs', 'Proof of Concept', 'Cross-functional Collaboration']
   },
   {
     title: 'Deputy Head of Technology',
     company: 'Enactus KNUST',
     period: '2025  -  2026',
     location: 'Kumasi, Ghana',
-    description: 'Part of the tech leadership team at Enactus KNUST, supporting the Head of Technology in managing the chapter\'s tech operations. Own the automation and internal tooling side; building systems for mass emails, project data, and member management. Contributed to the chapter website and support other divisions and projects with tech solutions. Contributed to Enactus KNUST winning the national championship in 2026.',
+    description: 'Part of the tech leadership team at Enactus KNUST, supporting the Head of Technology in managing the chapter\'s tech operations. Own the automation and internal tooling side; building systems for mass emails, project data, and member management. Contributed to the chapter website and support other divisions and projects with tech solutions.',
     highlights: ['Team Leadership', 'Internal Tooling', 'Automation Tools', 'Website Development', 'Cross-division Support']
   },
   {

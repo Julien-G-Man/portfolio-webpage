@@ -36,7 +36,7 @@ export function Hero() {
                 Julien Glory <span className="block sm:inline text-accent dark:text-yellow-300">Manana</span>
               </h1>
               <p className="text-lg sm:text-xl text-white/80 leading-relaxed">
-                I enjoy building with technology, exploring ideas in AI and turning interesting problems into things that work.
+                I build AI systems that retrieve, reason, and act, and that can show their evidence.
               </p>
             </div>
 

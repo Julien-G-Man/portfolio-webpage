@@ -21,18 +21,14 @@ export function About() {
           {/* Main Text */}
           <div className="space-y-6 text-lg text-foreground/80 leading-relaxed">
             <p>
-              I'm from the Republic of Congo, but my journey has taken me through different parts of Africa. I completed my secondary education in Nigeria at Rochas Foundation College of Africa and currently study Computer Science at Kwame Nkrumah University of Science and Technology (KNUST), Ghana, as a Mastercard Foundation Scholar.
+              I'm from the Republic of Congo, finished secondary school in Nigeria, and now study Computer Science at Kwame Nkrumah University of Science and Technology (KNUST), Ghana, as a Mastercard Foundation Scholar.
             </p>
             <p>
-              I'm fascinated by how technology works and what we can do with it. My journey has taken me from software engineering and backend development into Artificial Intelligence and Machine Learning. These days, I'm particularly interested in understanding the mathematical and computational foundations behind intelligent systems, building things to test what I learn, and exploring how AI can extend beyond software into the physical world.
+              I started in backend engineering and moved into AI/ML, where I now focus on agents and retrieval systems: building them, and understanding the mathematics and computation underneath. I care most about technology that solves problems people actually face, especially in education, healthcare, and access to opportunity across Africa.
             </p>
             <p>
-              I genuinely believe technology is one of the most powerful tools Africa has right now, particularly in education, healthcare, access and opportunity. That's not just a talking point for me; it shapes what I choose to build and why. I'm interested in technology that goes beyond demonstrations and addresses problems people actually face.
+              Outside of building, I run <span className="text-accent font-semibold">ValueNetwork</span>, a community sharing opportunities with students and builders, and <span className="text-accent font-semibold">Founderslens</span>, a TikTok page with insights from founders.
             </p>
-            <p>
-              When I'm not building, I'm usually reading about things I haven't figured out yet, exploring new ideas or thinking about the next thing to create. I also enjoy helping others grow and connecting people to opportunities. That interest led me to start <span className="text-accent font-semibold">ValueNetwork</span>, a community where I share opportunities and updates, and <span className="text-accent font-semibold">Founderslens</span>, a TikTok page sharing insights from founders and builders.
-            </p>
-
             <div className="pt-2">
               <p className="text-sm font-medium text-accent mb-3">Open to</p>
               <div className="flex flex-wrap gap-x-5 gap-y-3">

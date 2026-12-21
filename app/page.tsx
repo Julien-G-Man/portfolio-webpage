@@ -27,9 +27,7 @@ export default function Home() {
       <ScrollReveal>
         <FeaturedProjects />
       </ScrollReveal>
-      <ScrollReveal>
-        <Skills />
-      </ScrollReveal>
+      <Skills />
       <ScrollReveal>
         <Contact />
       </ScrollReveal>
