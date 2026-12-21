@@ -1,8 +1,45 @@
 'use client'
 
 import { ArrowRight, Download } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+
+/** How much the portrait grows by the time the hero has scrolled out of view. */
+const HERO_ZOOM = 0.2
+
+/** Zooms the image in as the hero scrolls away. */
+function useScrollZoom() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const imageRef = useRef<HTMLImageElement>(null)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const section = sectionRef.current
+      const image = imageRef.current
+      if (!section || !image) return
+      const progress = Math.min(Math.max(-section.getBoundingClientRect().top / section.offsetHeight, 0), 1)
+      image.style.transform = `scale(${1 + progress * HERO_ZOOM})`
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  return { sectionRef, imageRef }
+}
 
 export function Hero() {
+  const { sectionRef, imageRef } = useScrollZoom()
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId)
     element?.scrollIntoView({ behavior: 'smooth' })
@@ -10,15 +47,17 @@ export function Hero() {
 
   return (
     <section
+      ref={sectionRef}
       id="hero"
       data-nav-dark
       className="relative min-h-screen pt-24 overflow-hidden bg-background"
     >
       {/* Background image as an absolutely-positioned <img> to avoid tiling */}
       <img
+        ref={imageRef}
         src="/hero.jpg"
         alt="Portrait of Julien Glory Manana"
-        className="absolute inset-0 h-full w-full object-cover object-[20%_top] lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[72%] lg:object-[52%_35%]"
+        className="absolute inset-0 h-full w-full object-cover object-[20%_top] lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[72%] lg:object-[52%_35%] origin-[60%_30%] will-change-transform"
         style={{ pointerEvents: 'none' }}
       />
 
