@@ -1,6 +1,6 @@
 'use client'
 
-import { ArrowUp, Github, Linkedin, Mail, Facebook, Instagram, MessageCircle } from 'lucide-react'
+import { ArrowUp, Github, Linkedin, Mail, MessageCircle } from 'lucide-react'
 import { HomeSectionLink } from '@/components/home-section-link'
 
 export function Footer() {
@@ -99,63 +99,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="flex items-center justify-center gap-4 border-t border-white/15 pt-8 text-sm sm:justify-end">
-          <div className="flex items-center gap-4">
-            <a
-              href="https://github.com/Julien-G-Man"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/65 transition-colors hover:text-accent"
-              aria-label="GitHub"
-            >
-              <Github size={20} />
-            </a>
-            <a
-              href="https://linkedin.com/in/julien-glory-manana"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/65 transition-colors hover:text-accent"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href="https://facebook.com/julien.g.manana"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/65 transition-colors hover:text-accent"
-              aria-label="Facebook"
-            >
-              <Facebook size={20} />
-            </a>
-            <a
-              href="https://instagram.com/julien_g_manana"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/65 transition-colors hover:text-accent"
-              aria-label="Instagram"
-            >
-              <Instagram size={20} />
-            </a>
-            <a
-              href="https://wa.me/2348165113449"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-white/65 transition-colors hover:text-accent"
-              aria-label="WhatsApp"
-            >
-              <MessageCircle size={20} />
-            </a>
-            <a
-              href="mailto:juliengmanana@gmail.com"
-              className="text-white/65 transition-colors hover:text-accent"
-              aria-label="Email"
-            >
-              <Mail size={20} />
-            </a>
-          </div>
-        </div>
+        <div className="border-t border-white/15" />
 
         {/* Large name, cut off by the bottom edge */}
         <div className="mt-12 flex items-end justify-between gap-6">

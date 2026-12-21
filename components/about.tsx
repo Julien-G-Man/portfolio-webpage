@@ -8,16 +8,17 @@ const statement =
 const words = statement.split(' ')
 
 /**
- * The statement is pinned while the visitor scrolls through a taller section,
- * and its words light up one by one with scroll progress.
+ * The statement scrolls normally; its words light up one by one as it moves
+ * up the screen, starting when it enters near the bottom and finishing by the
+ * time its last line reaches the middle.
  */
 export function About() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const textRef = useRef<HTMLParagraphElement>(null)
   const [lit, setLit] = useState(0)
 
   useEffect(() => {
-    const section = sectionRef.current
-    if (!section) return
+    const text = textRef.current
+    if (!text) return
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setLit(words.length)
@@ -27,11 +28,11 @@ export function About() {
     let frame = 0
     const update = () => {
       frame = 0
-      const scrollable = section.offsetHeight - window.innerHeight
-      if (scrollable <= 0) return
-      const progress = Math.min(Math.max(-section.getBoundingClientRect().top / scrollable, 0), 1)
-      // Finish lighting a little before the pin releases, so the full text is readable for a moment.
-      setLit(Math.round(Math.min(progress / 0.85, 1) * words.length))
+      const rect = text.getBoundingClientRect()
+      const start = window.innerHeight * 0.85
+      const distance = rect.height + window.innerHeight * 0.35
+      const progress = Math.min(Math.max((start - rect.top) / distance, 0), 1)
+      setLit(Math.round(progress * words.length))
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -48,11 +49,12 @@ export function About() {
   }, [])
 
   return (
-    <section id="about" ref={sectionRef} data-nav-dark className="relative h-[220vh] bg-[#1a1a1a]">
-      <div className="sticky top-0 flex h-screen items-center">
+    <section id="about" data-nav-dark className="bg-[#1a1a1a] py-28 lg:py-40">
+      <div>
         <div className="mx-auto w-full max-w-6xl px-6 lg:px-12">
           <p className="sr-only">{statement}</p>
           <p
+            ref={textRef}
             aria-hidden="true"
             className="max-w-5xl text-3xl font-semibold leading-[1.15] tracking-[-0.02em] sm:text-4xl lg:text-[3.4rem]"
           >

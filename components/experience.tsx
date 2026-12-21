@@ -69,18 +69,9 @@ export function Experience() {
                 {exp.period.replace(/\s+/g, ' ')} · {exp.location}
               </p>
               <h3 className="mt-3 text-2xl font-bold leading-tight text-foreground lg:text-3xl">{exp.title}</h3>
-              <p className="mt-1 font-medium text-accent">{exp.company}</p>
               <p className="mt-4 text-lg leading-relaxed text-foreground/75">{exp.description}</p>
-              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-                {exp.highlights.map((highlight) => (
-                  <span
-                    key={highlight}
-                    className="relative pl-3 text-xs font-medium text-foreground/75 before:absolute before:left-0 before:top-1/2 before:h-1 before:w-1 before:-translate-y-1/2 before:bg-accent"
-                  >
-                    {highlight}
-                  </span>
-                ))}
-              </div>
+              <p className="mt-5 text-xs font-medium text-muted-foreground">{exp.highlights.join('  ·  ')}</p>
+              <p className="mt-5 font-medium text-accent">{exp.company}</p>
             </li>
           ))}
         </ol>

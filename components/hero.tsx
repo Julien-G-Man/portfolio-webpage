@@ -32,10 +32,14 @@ export function Hero() {
         <div className="flex flex-col justify-center min-h-[calc(100vh-120px)]">
           {/* Content */}
           <div className="max-w-xl space-y-6 sm:space-y-8 lg:max-w-2xl">
-            <h1 className="text-4xl font-bold leading-[1.1] text-white sm:text-5xl lg:text-6xl">
-              I build AI systems that retrieve, reason, and act, and can show their{' '}
-              <span className="mt-2 inline-block rounded-lg bg-gradient-to-b from-red-500 to-red-700 px-3 pb-1 pt-0.5 text-white shadow-lg shadow-red-900/30">evidence.</span>
-            </h1>
+            <div className="space-y-5">
+              <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.5rem]">
+                I build AI <span className="text-accent">agents</span> that show their work.
+              </h1>
+              <p className="max-w-lg text-base leading-relaxed text-white/60 sm:text-lg">
+                AI/ML engineer building retrieval-grounded agents, knowledge systems, and the backends behind them.
+              </p>
+            </div>
 
             {/* Key Details */}
             <div className="flex flex-col sm:flex-row gap-6 text-sm">

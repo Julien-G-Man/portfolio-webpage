@@ -14,14 +14,21 @@ type SkillCategory = {
 const skillCategories: SkillCategory[] = [
   {
     kicker: 'Agents',
-    category: 'LLMs & Agents',
-    skills: ['LLMs', 'Ollama (local models)', 'LangChain / LangGraph', 'MCP', 'Tool Calling', 'Structured Output'],
-    image: '/server.jpg'
-  },
-  {
-    kicker: 'Retrieval',
-    category: 'Retrieval & Knowledge',
-    skills: ['RAG', 'Hybrid Search (BM25 + Vectors)', 'Rank Fusion & Reranking', 'Embeddings / Sentence Transformers', 'Qdrant', 'pgvector', 'Pinecone', 'Neo4j Knowledge Graphs', 'Docling'],
+    category: 'Agentic Engineering',
+    skills: [
+      'LLMs',
+      'Ollama (local models)',
+      'LangChain / LangGraph',
+      'MCP',
+      'Tool Calling & Structured Output',
+      'RAG',
+      'Hybrid Search (BM25 + Vectors)',
+      'Rank Fusion & Reranking',
+      'Embeddings / Sentence Transformers',
+      'Qdrant · pgvector · Pinecone',
+      'Neo4j Knowledge Graphs',
+      'Docling'
+    ],
     image: '/keystone-code.jpg'
   },
   {
@@ -100,7 +107,7 @@ export function Skills() {
   }
 
   return (
-    <section id="skills" ref={sectionRef} className="bg-background md:h-[430vh]">
+    <section id="skills" ref={sectionRef} className="bg-background md:h-[370vh]">
       <div className="py-20 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-center md:py-0 md:pt-20">
         <div className="mx-auto w-full max-w-6xl px-6 lg:px-12">
           {/* Section Header */}
