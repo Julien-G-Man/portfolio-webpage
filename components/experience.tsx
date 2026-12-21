@@ -4,7 +4,7 @@ import { Briefcase } from 'lucide-react'
 
 const experiences = [
   {
-    title: 'Project Lead & Product Engineer',
+    title: 'Technical Lead',
     company: 'Project ReL — Enactus KNUST',
     period: '08/2026  -  Present',
     location: 'Kumasi, Ghana',
