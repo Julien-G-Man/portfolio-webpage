@@ -113,20 +113,6 @@ const allProjects: Project[] = [
     live: 'https://verimed-web.netlify.app'
   },
   {
-    slug: 'tool-augmented-chatbot',
-    title: 'Tool-Augmented Chatbot',
-    subtitle: 'LLM Tool/Function-Calling Database Query Agent',
-    category: 'LLM Tools',
-    date: 'February 2026',
-    image: '/server.jpg',
-    summary: 'A database-aware chatbot that uses controlled LLM tools to query real SQL Server data instead of inventing answers.',
-    description: 'This full-stack learning project was my first attempt at implementing tools in LLMs, essentially my intro to agents :).\nIt explores function calling, database access, and conversational context. The model chooses from predefined backend functions, and the server executes the resulting SQL operation before returning a natural-language response.',
-    highlights: ['Six controlled database tools', 'SQL Server access through SQLAlchemy and pyodbc', 'Conversation context stored in SQLite', 'Markdown tables and lists in the chat interface'],
-    technologies: ['FastAPI', 'React', 'Vite', 'SQLAlchemy', 'pyodbc', 'OpenAI-compatible SDK', 'SQL Server'],
-    github: 'https://github.com/Julien-G-Man/tool-augmented-chatbot',
-    live: '#'
-  },
-  {
     slug: 'scholaraid',
     title: 'ScholarAid',
     subtitle: 'Scholarship Management & Application Platform',
