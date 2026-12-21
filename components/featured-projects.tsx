@@ -4,37 +4,16 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Code2, ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef, useState, useEffect } from 'react'
+import { featuredProjects, type Project } from '@/lib/projects'
+
+/** How many technology tags a featured card shows. */
+const FEATURED_TECH_LIMIT = 4
 
 export function FeaturedProjects() {
   const containerRef = useRef<HTMLDivElement>(null)
   const mobileRef = useRef<HTMLDivElement>(null)
   const [showLeftBtn, setShowLeftBtn] = useState(false)
   const [showRightBtn, setShowRightBtn] = useState(true)
-
-  const featuredProjects = [
-    {
-      id: 1,
-      slug: 'nanonet',
-      title: 'NanoNet',
-      subtitle: 'Neural network framework from scratch',
-      description: 'An educational NumPy framework with a custom Tensor engine, computational graphs, automatic differentiation, manual backpropagation, MLPs, and an Adam optimizer.',
-      technologies: ['Python', 'NumPy', 'Autodiff', 'MLPs', 'Adam'],
-      github: 'https://github.com/Julien-G-Man/nanonet',
-      live: '#',
-      image: '/mlp-train.jpg'
-    },
-    {
-      id: 2,
-      slug: 'ocasia',
-      title: 'Ocasia',
-      subtitle: 'AI-powered study platform',
-      description: 'An AI-powered application for intelligent study interactions and multiplayer learning experiences.',
-      technologies: ['AI Applications', 'Study Tools', 'Multiplayer Experiences'],
-      github: 'https://github.com/Julien-G-Man/ocasia',
-      live: 'https://ocasia.vercel.app',
-      image: '/ai-tutor.jpg'
-    },
-  ]
 
   const scroll = (direction: 'left' | 'right') => {
     const isMobile = window.innerWidth < 768
@@ -102,7 +81,7 @@ export function FeaturedProjects() {
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {featuredProjects.map((project) => (
-              <div key={project.id} data-card className="flex-shrink-0 w-full md:w-1/2 flex">
+              <div key={project.slug} data-card className="flex-shrink-0 w-full md:w-1/2 flex">
                 <ProjectCard project={project} />
               </div>
             ))}
@@ -136,7 +115,7 @@ export function FeaturedProjects() {
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {featuredProjects.map((project) => (
-                <div key={project.id} data-card className="flex-shrink-0 w-full max-w-sm flex">
+                <div key={project.slug} data-card className="flex-shrink-0 w-full max-w-sm flex">
                   <ProjectCard project={project} />
                 </div>
             ))}
@@ -179,7 +158,7 @@ export function FeaturedProjects() {
   )
 }
 
-function ProjectCard({ project }: { project: any }) {
+function ProjectCard({ project }: { project: Project }) {
   return (
     <div className="group relative w-full bg-background border border-border rounded-none overflow-hidden hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5 flex flex-col">
       {/* Project Image */}
@@ -188,9 +167,7 @@ function ProjectCard({ project }: { project: any }) {
           src={project.image}
           alt={project.title}
           fill
-          className={`object-cover group-hover:scale-105 transition-transform duration-300 ${
-            project.id === 3 ? 'object-left' : 'object-center'
-          }`}
+          className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
         />
         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors duration-300" />
 
@@ -222,7 +199,7 @@ function ProjectCard({ project }: { project: any }) {
       </div>
 
       {/* Project Content */}
-      <div className="relative p-6 flex-1 flex min-h-[260px] flex-col">
+      <div className="relative p-6 flex-1 flex min-h-[220px] flex-col">
         {/* Header */}
         <div className="mb-4">
           <Link href={`/projects/${project.slug}`} className="group/title">
@@ -233,14 +210,14 @@ function ProjectCard({ project }: { project: any }) {
 
         {/* Description */}
         <p className="text-foreground/80 text-sm leading-relaxed mb-6 flex-grow">
-          {project.description}
+          {project.blurb ?? project.subtitle}
         </p>
 
         {/* Technologies */}
         <div className="flex flex-wrap gap-2">
-          {project.technologies.map((tech: string, idx: number) => (
+          {project.technologies.slice(0, FEATURED_TECH_LIMIT).map((tech) => (
             <span
-              key={idx}
+              key={tech}
               className="text-xs px-2.5 py-1 bg-secondary border border-border rounded-lg text-foreground/70 font-medium"
             >
               {tech}
