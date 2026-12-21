@@ -49,7 +49,9 @@ export function About() {
   }, [])
 
   return (
-    <section id="about" data-nav-dark className="bg-[#1a1a1a] py-28 lg:py-40">
+    <section id="about" data-nav-dark className="relative bg-[#1a1a1a] pb-40 pt-28 lg:pb-64 lg:pt-40">
+      {/* Blends into the light section below, inside the bottom padding */}
+      <div data-nav-light className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background lg:h-64" />
       <div>
         <div className="mx-auto w-full max-w-6xl px-6 lg:px-12">
           <p className="sr-only">{statement}</p>

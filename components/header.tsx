@@ -60,7 +60,8 @@ function useActiveSection(enabled: boolean) {
 
 /**
  * Whether the page behind the logo is dark. Dark areas carry a data-nav-dark
- * attribute (hero, About, footer, the projects page hero).
+ * attribute (hero, About, Contact, footer, the projects page hero); the light
+ * end of a blend into a light section carries data-nav-light.
  */
 function useLogoOnDark() {
   const [onDark, setOnDark] = useState(true)
@@ -72,7 +73,9 @@ function useLogoOnDark() {
       const below = document
         .elementsFromPoint(48, 40)
         .find((element) => !element.closest('header'))
-      setOnDark(Boolean(below?.closest('[data-nav-dark]')))
+      // The nearest marked area decides; data-nav-light marks the light end of a blend inside a dark section.
+      const zone = below?.closest('[data-nav-dark], [data-nav-light]')
+      setOnDark(Boolean(zone?.hasAttribute('data-nav-dark')))
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update)

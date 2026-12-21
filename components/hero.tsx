@@ -44,7 +44,7 @@ const HEADLINE: { text: string; accent?: boolean }[] = [
   { text: ' that show their work.' }
 ]
 const HEADLINE_TEXT = HEADLINE.map((part) => part.text).join('')
-const SUBLINE = 'AI/ML engineer building retrieval-grounded agents, knowledge systems, and the backends behind them.'
+const SUBLINE = 'Emerging AI/ML engineer building retrieval-grounded agents, knowledge systems, and the backends behind them.'
 
 /** Intro timings, in milliseconds. */
 const TYPE_START = 400
@@ -157,6 +157,9 @@ export function Hero() {
         className="absolute inset-0 h-full w-full object-cover object-[20%_top] lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[72%] lg:object-[52%_35%] origin-[60%_30%] transition-transform duration-200 ease-out will-change-transform motion-reduce:transition-none"
         style={{ pointerEvents: 'none' }}
       />
+
+      {/* Fades the bottom of the photo into the About section */}
+      <div className="absolute inset-x-0 bottom-0 z-[15] h-48 bg-gradient-to-b from-transparent to-[#1a1a1a]" />
 
       {/* Dark gradient overlay from left to right */}
       <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent via-[65%] to-transparent z-10 lg:from-black/96 lg:via-black/78 lg:via-[15%]" />
