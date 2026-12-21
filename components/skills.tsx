@@ -52,7 +52,7 @@ const skillCategories: SkillCategory[] = [
   {
     kicker: 'Ship',
     category: 'DevOps & Tools',
-    skills: ['Git', 'GitHub Actions', 'Docker', 'pytest', 'uv / Poetry'],
+    skills: ['Git', 'GitHub Actions', 'Docker', 'Postman', 'pytest', 'uv / Poetry'],
     image: '/github-profile.jpg'
   }
 ]
@@ -64,11 +64,16 @@ const number = (index: number) => `${String(index + 1).padStart(2, '0')}.`
 /**
  * On md+ screens the section is several screens tall and its content is pinned.
  * Scrolling down through it opens each panel in turn, left to right; once the
- * last panel is open, the page carries on scrolling. Phones get stacked cards.
+ * last panel is open, the page carries on scrolling. Moving the pointer over
+ * a panel also opens it. Phones get stacked cards.
  */
 export function Skills() {
   const sectionRef = useRef<HTMLElement>(null)
-  const [active, setActive] = useState(0)
+  const [scrollActive, setScrollActive] = useState(0)
+  // A panel the pointer is over; it wins until scrolling moves on to another panel.
+  const [hovered, setHovered] = useState<number | null>(null)
+  const active = hovered ?? scrollActive
+  const scrollIndex = useRef(0)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -81,7 +86,11 @@ export function Skills() {
       if (scrollable <= 0) return
       const progress = -section.getBoundingClientRect().top / scrollable
       const index = Math.floor(Math.min(Math.max(progress, 0), 0.9999) * count)
-      setActive(index)
+      if (index !== scrollIndex.current) {
+        scrollIndex.current = index
+        setScrollActive(index)
+        setHovered(null)
+      }
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -117,7 +126,10 @@ export function Skills() {
           </div>
 
           {/* Desktop: scroll-driven panels */}
-          <div className="hidden h-[min(58vh,540px)] min-h-[380px] gap-3 md:flex">
+          <div
+            onPointerLeave={() => setHovered(null)}
+            className="hidden h-[min(58vh,540px)] min-h-[380px] gap-3 md:flex"
+          >
             {skillCategories.map((item, index) => {
               const isActive = index === active
               return (
@@ -125,6 +137,10 @@ export function Skills() {
                   key={item.category}
                   type="button"
                   onClick={() => scrollToPanel(index)}
+                  onPointerMove={(event) => {
+                    // Only real pointer movement: the browser also fires moves when panels resize under a still cursor.
+                    if (event.pointerType === 'mouse' && (event.movementX || event.movementY)) setHovered(index)
+                  }}
                   aria-expanded={isActive}
                   className={`group relative min-w-0 basis-0 overflow-hidden rounded-2xl border text-left transition-[flex-grow,border-color] duration-500 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isActive ? 'grow-[5] border-accent/60' : 'grow border-border'

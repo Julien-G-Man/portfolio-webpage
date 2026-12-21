@@ -1,5 +1,6 @@
 'use client'
 
+import { useScrollFocus } from '@/hooks/use-scroll-focus'
 
 const experiences = [
   {
@@ -35,6 +36,8 @@ const experiences = [
 ]
 
 export function Experience() {
+  const { register } = useScrollFocus()
+
   return (
     <section id="experience" className="bg-background py-20 lg:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-12">
@@ -53,14 +56,16 @@ export function Experience() {
 
         {/* Right: the roles */}
         <ol className="border-b border-border">
-          {experiences.map((exp) => (
-            <li key={`${exp.company}-${exp.title}`} className="border-t border-border py-10 first:pt-10">
-              <h3 className="text-2xl font-bold leading-tight text-foreground lg:text-3xl">{exp.title}</h3>
-              <p className="mt-2 font-medium text-accent">{exp.company}</p>
-              <p className="mt-5 text-lg leading-relaxed text-foreground/75">{exp.description}</p>
-              <p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
-                {exp.period.replace(/\s+/g, ' ')}
-              </p>
+          {experiences.map((exp, index) => (
+            <li key={`${exp.company}-${exp.title}`} className="border-t border-border">
+              <div ref={register(index)} className="origin-left py-10 will-change-transform">
+                <h3 className="text-2xl font-bold leading-tight text-foreground lg:text-3xl">{exp.title}</h3>
+                <p className="mt-2 font-medium text-accent">{exp.company}</p>
+                <p className="mt-5 text-lg leading-relaxed text-foreground/75">{exp.description}</p>
+                <p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+                  {exp.period.replace(/\s+/g, ' ')}
+                </p>
+              </div>
             </li>
           ))}
         </ol>
