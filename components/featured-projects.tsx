@@ -2,236 +2,163 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Code2, ExternalLink, Github, ChevronLeft, ChevronRight } from 'lucide-react'
-import { useRef, useState, useEffect } from 'react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { featuredProjects, type Project } from '@/lib/projects'
 
-/** How many technology tags a featured card shows. */
-const FEATURED_TECH_LIMIT = 4
+const count = featuredProjects.length
 
+/**
+ * On large screens the section is pinned while it scrolls: each stretch of
+ * scrolling cross-fades to the next project, and the list on the left
+ * follows. Hovering a name also shows that project until scrolling moves on.
+ * Smaller screens get the project images one after another.
+ */
 export function FeaturedProjects() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const mobileRef = useRef<HTMLDivElement>(null)
-  const [showLeftBtn, setShowLeftBtn] = useState(false)
-  const [showRightBtn, setShowRightBtn] = useState(true)
-
-  const scroll = (direction: 'left' | 'right') => {
-    const isMobile = window.innerWidth < 768
-    const container = isMobile ? mobileRef.current : containerRef.current
-    if (!container) return
-
-    // Prefer measuring a card element for precise scrolling
-    const cardEl = container.querySelector('[data-card]') as HTMLElement | null
-    const cardWidth = cardEl ? cardEl.clientWidth : Math.round(container.clientWidth * 0.5)
-
-    const amount = cardWidth
-
-    if (direction === 'right') {
-      container.scrollBy({ left: amount, behavior: 'smooth' })
-    } else {
-      container.scrollBy({ left: -amount, behavior: 'smooth' })
-    }
-  }
+  const sectionRef = useRef<HTMLElement>(null)
+  const scrollIndex = useRef(0)
+  const [scrollActive, setScrollActive] = useState(0)
+  const [hovered, setHovered] = useState<number | null>(null)
+  const active = hovered ?? scrollActive
 
   useEffect(() => {
-    const desktop = containerRef.current
-    const mobile = mobileRef.current
+    const section = sectionRef.current
+    if (!section) return
 
-    const updateButtons = () => {
-      const desktopLeft = desktop ? desktop.scrollLeft > 0 : false
-      const mobileLeft = mobile ? mobile.scrollLeft > 0 : false
-      const desktopRight = desktop ? desktop.scrollLeft < desktop.scrollWidth - desktop.clientWidth - 10 : false
-      const mobileRight = mobile ? mobile.scrollLeft < mobile.scrollWidth - mobile.clientWidth - 10 : false
-
-      setShowLeftBtn(desktopLeft || mobileLeft)
-      setShowRightBtn(desktopRight || mobileRight)
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const scrollable = section.offsetHeight - window.innerHeight
+      if (scrollable <= 0) return
+      const progress = -section.getBoundingClientRect().top / scrollable
+      const index = Math.floor(Math.min(Math.max(progress, 0), 0.9999) * count)
+      if (index !== scrollIndex.current) {
+        scrollIndex.current = index
+        setScrollActive(index)
+        setHovered(null)
+      }
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
     }
 
-    if (desktop) desktop.addEventListener('scroll', updateButtons)
-    if (mobile) mobile.addEventListener('scroll', updateButtons)
-    window.addEventListener('resize', updateButtons)
-    updateButtons()
-
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
     return () => {
-      if (desktop) desktop.removeEventListener('scroll', updateButtons)
-      if (mobile) mobile.removeEventListener('scroll', updateButtons)
-      window.removeEventListener('resize', updateButtons)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(frame)
     }
   }, [])
 
-  return (
-    <section id="projects" className="py-20 bg-secondary/30">
-      <div className="mx-auto px-6 lg:px-12">
-        {/* Section Header */}
-        <div className="mb-16 max-w-6xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-secondary rounded-full border border-border mb-4">
-            <Code2 size={16} className="text-accent" />
-            <span className="text-xs font-medium text-accent">Featured Work</span>
-          </div>
-          <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">Projects</h2>
-          <p className="text-lg text-muted-foreground">Featured projects showcasing AI, backend and full-stack development</p>
-        </div>
+  // Clicking a name scrolls to the point where that project shows, so scroll stays in charge.
+  const scrollToProject = (index: number) => {
+    const section = sectionRef.current
+    if (!section) return
+    const scrollable = section.offsetHeight - window.innerHeight
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top: sectionTop + (scrollable * (index + 0.5)) / count, behavior: 'smooth' })
+  }
 
-        {/* Featured Projects Container */}
-        <div className="relative group mb-12">
-          {/* Desktop Horizontal Scroll */}
-          <div
-            ref={containerRef}
-            className="hidden md:flex gap-4 overflow-x-auto scroll-smooth px-0"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
-            {featuredProjects.map((project) => (
-              <div key={project.slug} data-card className="flex-shrink-0 w-full md:w-1/2 flex">
-                <ProjectCard project={project} />
+  return (
+    <section id="projects" ref={sectionRef} className="bg-background lg:h-[260vh]">
+      <div className="py-20 lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center lg:py-0 lg:pt-16">
+        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16 lg:px-12">
+          {/* Left: heading and project names */}
+          <div>
+            <h2 className="text-4xl font-bold leading-[1.05] text-foreground lg:text-6xl">Selected work</h2>
+
+            <ol className="mt-10 hidden border-b border-border lg:block" onPointerLeave={() => setHovered(null)}>
+              {featuredProjects.map((project, i) => (
+                <li key={project.slug} className="border-t border-border">
+                  <button
+                    type="button"
+                    onClick={() => scrollToProject(i)}
+                    onPointerEnter={() => setHovered(i)}
+                    aria-current={active === i ? 'true' : undefined}
+                    className="flex w-full items-baseline gap-5 py-5 text-left"
+                  >
+                    <span
+                      className={`text-sm font-medium tabular-nums transition-colors duration-300 ${
+                        active === i ? 'text-accent' : 'text-muted-foreground'
+                      }`}
+                    >
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      className={`text-3xl font-bold leading-none tracking-[-0.02em] transition-colors duration-300 ${
+                        active === i ? 'text-foreground' : 'text-foreground/25 hover:text-foreground/50'
+                      }`}
+                    >
+                      {project.title}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+
+            <Link
+              href="/projects"
+              className="mt-8 inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:text-accent"
+            >
+              All projects
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+
+          {/* Large screens: one panel, cross-fading between projects */}
+          <div className="relative hidden aspect-[4/3] overflow-hidden rounded-2xl bg-black lg:block">
+            {featuredProjects.map((project, i) => (
+              <div
+                key={project.slug}
+                aria-hidden={active !== i}
+                className={`absolute inset-0 transition-opacity duration-700 ease-out motion-reduce:transition-none ${
+                  active === i ? 'opacity-100' : 'pointer-events-none opacity-0'
+                }`}
+              >
+                <ProjectPanel project={project} tabbable={active === i} />
               </div>
             ))}
           </div>
 
-          {/* Desktop Scroll Buttons */}
-          {showLeftBtn && (
-            <button
-              onClick={() => scroll('left')}
-              className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-none transition-all duration-300 shadow-lg"
-              aria-label="Scroll left"
-            >
-              <ChevronLeft size={24} />
-            </button>
-          )}
-
-          {showRightBtn && (
-            <button
-              onClick={() => scroll('right')}
-              className="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-none transition-all duration-300 shadow-lg"
-              aria-label="Scroll right"
-            >
-              <ChevronRight size={24} />
-            </button>
-          )}
-
-          {/* Mobile Horizontal Scroll */}
-          <div
-            ref={mobileRef}
-            className="md:hidden flex gap-6 overflow-x-auto scroll-smooth pb-4 relative"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-          >
+          {/* Smaller screens: the projects one after another */}
+          <div className="space-y-6 lg:hidden">
             {featuredProjects.map((project) => (
-                <div key={project.slug} data-card className="flex-shrink-0 w-full max-w-sm flex">
-                  <ProjectCard project={project} />
-                </div>
+              <div key={project.slug} className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-black sm:aspect-[4/3]">
+                <ProjectPanel project={project} tabbable />
+              </div>
             ))}
           </div>
-
-          {/* Mobile Scroll Buttons */}
-          {showLeftBtn && (
-            <button
-              onClick={() => scroll('left')}
-              className="md:hidden absolute left-2 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-none transition-all duration-300 shadow-lg"
-              aria-label="Scroll left"
-            >
-              <ChevronLeft size={20} />
-            </button>
-          )}
-
-          {showRightBtn && (
-            <button
-              onClick={() => scroll('right')}
-              className="md:hidden absolute right-2 top-1/2 -translate-y-1/2 z-20 p-2 bg-accent hover:bg-accent/90 text-background rounded-none transition-all duration-300 shadow-lg"
-              aria-label="Scroll right"
-            >
-              <ChevronRight size={20} />
-            </button>
-          )}
-        </div>
-
-        {/* View All Button */}
-        <div className="flex justify-center max-w-6xl mx-auto">
-          <Link
-            href="/projects"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-accent hover:bg-accent/90 text-background font-semibold rounded-none transition-all duration-300 hover:shadow-lg"
-          >
-            View Other Projects
-            <ExternalLink size={18} />
-          </Link>
         </div>
       </div>
     </section>
   )
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectPanel({ project, tabbable }: { project: Project; tabbable: boolean }) {
   return (
-    <div className="group relative w-full bg-background border border-border rounded-none overflow-hidden hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5 flex flex-col">
-      {/* Project Image */}
-      <div className="relative aspect-video md:aspect-[3/2] overflow-hidden bg-black">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
-        />
-        <div className="absolute inset-0 bg-black/30 group-hover:bg-black/40 transition-colors duration-300" />
-
-        {/* Links on Top Left */}
-        <div className="absolute top-4 left-4 flex gap-3 z-10">
-          {project.github !== '#' && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-10 h-10 bg-accent hover:bg-accent/90 text-background rounded-none transition-colors shadow-md"
-              aria-label="GitHub"
-            >
-              <Github size={18} />
-            </a>
-          )}
-          {project.live !== '#' && (
-            <a
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-10 h-10 bg-accent hover:bg-accent/90 text-background rounded-none transition-colors shadow-md"
-              aria-label="Live Demo"
-            >
-              <ExternalLink size={18} />
-            </a>
-          )}
-        </div>
-      </div>
-
-      {/* Project Content */}
-      <div className="relative p-6 flex-1 flex min-h-[220px] flex-col">
-        {/* Header */}
-        <div className="mb-4">
-          <Link href={`/projects/${project.slug}`} className="group/title">
-            <h3 className="text-xl font-bold text-foreground mb-1 group-hover/title:text-accent transition-colors">{project.title}</h3>
-          </Link>
-          <p className="text-accent font-medium text-sm">{project.subtitle}</p>
-        </div>
-
-        {/* Description */}
-        <p className="text-foreground/80 text-sm leading-relaxed mb-6 flex-grow">
-          {project.blurb ?? project.subtitle}
-        </p>
-
-        {/* Technologies */}
-        <div className="flex flex-wrap gap-2">
-          {project.technologies.slice(0, FEATURED_TECH_LIMIT).map((tech) => (
-            <span
-              key={tech}
-              className="text-xs px-2.5 py-1 bg-secondary border border-border rounded-lg text-foreground/70 font-medium"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+    <>
+      <Image
+        src={project.image}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 55vw, 100vw"
+        className="object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 via-50% to-black/25" />
+      <div className="absolute inset-x-0 bottom-0 p-6 lg:p-8">
+        <h3 className="text-3xl font-bold text-white lg:text-4xl">{project.title}</h3>
+        <p className="mt-3 max-w-md text-base leading-relaxed text-white/75">{project.blurb ?? project.subtitle}</p>
         <Link
           href={`/projects/${project.slug}`}
-          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent/80 transition-colors"
+          tabIndex={tabbable ? undefined : -1}
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-accent hover:text-white"
         >
-          Read project details
-          <ExternalLink size={15} />
+          View details
+          <ArrowRight size={16} />
         </Link>
       </div>
-    </div>
+    </>
   )
 }

@@ -57,7 +57,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   return (
     <main className="bg-background">
-      <Header alwaysSolid />
+      <Header />
       <section className="border-b border-border bg-secondary/30 px-6 py-16 lg:px-12 lg:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-start">
           <div className="order-1 lg:order-1">
@@ -68,15 +68,15 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <h1 className="max-w-3xl text-4xl font-bold leading-tight text-foreground md:text-6xl">{project.title}</h1>
             <div className="mt-8 h-1 w-20 bg-accent" />
           </div>
-          <div className="relative order-2 aspect-[4/3] overflow-hidden border border-border bg-black lg:order-2 lg:row-span-2">
+          <div className="relative order-2 aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-black lg:order-2 lg:row-span-2">
             <Image src={project.image} alt={`${project.title} project preview`} fill priority className="object-cover" />
           </div>
           <p className="order-3 max-w-2xl text-xl leading-relaxed text-foreground/80 lg:col-start-1 lg:row-start-2">
             {project.summary}
           </p>
           <div className="order-4 flex flex-wrap gap-3 lg:col-span-2">
-            {project.github !== '#' && <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-accent px-5 py-3 font-semibold text-background"><Github size={17} /> Repository</a>}
-            {project.live !== '#' && <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border bg-background px-5 py-3 font-semibold text-foreground"><ArrowUpRight size={17} /> Live project</a>}
+            {project.github !== '#' && <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-background"><Github size={17} /> Repository</a>}
+            {project.live !== '#' && <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-3 font-semibold text-foreground"><ArrowUpRight size={17} /> Live project</a>}
           </div>
         </div>
       </section>
@@ -112,7 +112,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-accent">System design</p>
               <h3 className="text-3xl font-bold text-foreground">Architecture</h3>
               <figure className="mt-8">
-                <a href={project.diagram.src} target="_blank" rel="noopener noreferrer" className="block overflow-x-auto border border-border bg-secondary/30 p-4 md:p-8">
+                <a href={project.diagram.src} target="_blank" rel="noopener noreferrer" className="block overflow-x-auto rounded-2xl border border-border bg-secondary/30 p-4 md:p-8">
                   <picture>
                     {project.diagram.mobileSrc && <source media="(min-width: 768px)" srcSet={project.diagram.src} />}
                     {/* eslint-disable-next-line @next/next/no-img-element -- SVG diagrams need no optimisation */}
@@ -142,7 +142,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
               <p className="mt-4 max-w-sm leading-relaxed text-muted-foreground">The tools and platforms used to move the idea from concept to a working project.</p>
             </div>
             <div className="flex content-start flex-wrap gap-3">
-              {project.technologies.map((technology) => <span key={technology} className="border border-border bg-secondary px-4 py-2 text-sm font-medium text-foreground">{technology}</span>)}
+              {project.technologies.map((technology) => <span key={technology} className="rounded-full border border-border bg-secondary px-4 py-2 text-sm font-medium text-foreground">{technology}</span>)}
             </div>
           </div>
 
@@ -161,7 +161,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             <div className="mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:pb-0">
               {getRelatedProjects(project.slug).map((relatedProject) => (
                 <Link key={relatedProject.slug} href={`/projects/${relatedProject.slug}`} className="group block min-w-[82%] snap-start sm:min-w-[48%] md:min-w-0">
-                  <div className="relative aspect-[4/3] overflow-hidden border border-border bg-secondary">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-border bg-secondary">
                     <Image
                       src={relatedProject.image}
                       alt={`${relatedProject.title} project preview`}

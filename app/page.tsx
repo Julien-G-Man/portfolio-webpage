@@ -18,18 +18,12 @@ export default function Home() {
       </Suspense>
       <Header />
       <Hero />
-      <ScrollReveal>
-        <About />
-      </ScrollReveal>
-      <ScrollReveal>
-        <Experience />
-      </ScrollReveal>
+      <About />
       <ScrollReveal>
         <FeaturedProjects />
       </ScrollReveal>
-      <ScrollReveal>
-        <Skills />
-      </ScrollReveal>
+      <Experience />
+      <Skills />
       <ScrollReveal>
         <Contact />
       </ScrollReveal>

@@ -58,6 +58,7 @@ const allProjects: Project[] = [
     title: 'NanoNet',
     subtitle: 'Neural Network Framework from Scratch',
     blurb: 'A NumPy neural network framework with its own autodiff engine and Adam optimizer.',
+    featured: true,
     category: 'AI/ML and Agents',
     date: 'Ongoing',
     image: '/train-adam.jpg',
