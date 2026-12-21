@@ -4,7 +4,7 @@ import { ArrowRight, Download } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 /** How much the portrait grows by the time the hero has scrolled out of view. */
-const HERO_ZOOM = 0.2
+const HERO_ZOOM = 0.25
 
 /** Zooms the image in as the hero scrolls away. */
 function useScrollZoom() {
@@ -47,14 +47,12 @@ const HEADLINE_TEXT = HEADLINE.map((part) => part.text).join('')
 const SUBLINE = 'AI/ML engineer building retrieval-grounded agents, knowledge systems, and the backends behind them.'
 
 /** Intro timings, in milliseconds. */
-const TYPE_START = 700
+const TYPE_START = 400
 const HEADLINE_MS_PER_CHAR = 45
-const SUBLINE_DELAY = 250
-const SUBLINE_MS_PER_CHAR = 14
+/** Pause after the headline before the rest fades in. */
+const REVEAL_DELAY = 200
 
-const HEADLINE_END = TYPE_START + HEADLINE_TEXT.length * HEADLINE_MS_PER_CHAR
-const SUBLINE_START = HEADLINE_END + SUBLINE_DELAY
-const SUBLINE_END = SUBLINE_START + SUBLINE.length * SUBLINE_MS_PER_CHAR
+const INTRO_END = TYPE_START + HEADLINE_TEXT.length * HEADLINE_MS_PER_CHAR + REVEAL_DELAY
 
 /**
  * Whether the intro has run in this page load. It plays on the first visit to
@@ -62,14 +60,14 @@ const SUBLINE_END = SUBLINE_START + SUBLINE.length * SUBLINE_MS_PER_CHAR
  */
 let introPlayed = false
 
-type Intro = { imageIn: boolean; headline: number; subline: number; done: boolean }
-const FINISHED: Intro = { imageIn: true, headline: HEADLINE_TEXT.length, subline: SUBLINE.length, done: true }
-const START: Intro = { imageIn: false, headline: 0, subline: 0, done: false }
+type Intro = { headline: number; done: boolean }
+const FINISHED: Intro = { headline: HEADLINE_TEXT.length, done: true }
+const START: Intro = { headline: 0, done: false }
 
 /**
- * First the image slides in from the right, then the headline and the line
- * under it type out, then the rest fades in. Skipped for reduced motion and
- * when the page opens scrolled down.
+ * The headline types out, then the line under it, the details and the
+ * buttons fade in. Skipped for reduced motion and when the page opens
+ * scrolled down.
  */
 function useIntro(): Intro {
   const [intro, setIntro] = useState<Intro>(() => (introPlayed ? FINISHED : START))
@@ -87,12 +85,9 @@ function useIntro(): Intro {
     const tick = (now: number) => {
       const elapsed = now - started
       const headline = Math.min(Math.max(Math.floor((elapsed - TYPE_START) / HEADLINE_MS_PER_CHAR), 0), HEADLINE_TEXT.length)
-      const subline = Math.min(Math.max(Math.floor((elapsed - SUBLINE_START) / SUBLINE_MS_PER_CHAR), 0), SUBLINE.length)
-      const done = elapsed >= SUBLINE_END
+      const done = elapsed >= INTRO_END
       setIntro((previous) =>
-        previous.headline === headline && previous.subline === subline && previous.done === done && previous.imageIn
-          ? previous
-          : { imageIn: true, headline, subline, done }
+        previous.headline === headline && previous.done === done ? previous : { headline, done }
       )
       if (!done) frame = requestAnimationFrame(tick)
     }
@@ -138,21 +133,10 @@ function TypedHeadline({ shown, typing }: { shown: number; typing: boolean }) {
   )
 }
 
-function TypedText({ text, shown, typing }: { text: string; shown: number; typing: boolean }) {
-  return (
-    <>
-      <span>{text.slice(0, shown)}</span>
-      {typing && <Caret />}
-      <span className="opacity-0">{text.slice(shown)}</span>
-    </>
-  )
-}
-
 export function Hero() {
   const { sectionRef, imageRef } = useScrollZoom()
   const intro = useIntro()
   const typingHeadline = intro.headline > 0 && intro.headline < HEADLINE_TEXT.length
-  const typingSubline = intro.headline === HEADLINE_TEXT.length && !intro.done
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId)
     element?.scrollIntoView({ behavior: 'smooth' })
@@ -165,20 +149,14 @@ export function Hero() {
       data-nav-dark
       className="relative min-h-screen pt-24 overflow-hidden bg-background"
     >
-      {/* Slides in from the right on first load; the image inside zooms as the page scrolls */}
-      <div
-        className={`absolute inset-0 transition-[opacity,transform] duration-[1100ms] ease-out motion-reduce:transition-none ${
-          intro.imageIn ? 'translate-x-0 opacity-100' : 'translate-x-[12%] opacity-0'
-        }`}
-      >
-        <img
-          ref={imageRef}
-          src="/hero.jpg"
-          alt="Portrait of Julien Glory Manana"
-          className="absolute inset-0 h-full w-full object-cover object-[20%_top] lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[72%] lg:object-[52%_35%] origin-[60%_30%] will-change-transform"
-          style={{ pointerEvents: 'none' }}
-        />
-      </div>
+      {/* Zooms in as the page scrolls; the short transition smooths out scroll steps */}
+      <img
+        ref={imageRef}
+        src="/hero.jpg"
+        alt="Portrait of Julien Glory Manana"
+        className="absolute inset-0 h-full w-full object-cover object-[20%_top] lg:inset-y-0 lg:right-0 lg:left-auto lg:w-[72%] lg:object-[52%_35%] origin-[60%_30%] transition-transform duration-200 ease-out will-change-transform motion-reduce:transition-none"
+        style={{ pointerEvents: 'none' }}
+      />
 
       {/* Dark gradient overlay from left to right */}
       <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent via-[65%] to-transparent z-10 lg:from-black/96 lg:via-black/78 lg:via-[15%]" />
@@ -197,17 +175,18 @@ export function Hero() {
                   <TypedHeadline shown={intro.headline} typing={typingHeadline} />
                 </span>
               </h1>
-              <p className="max-w-lg text-base leading-relaxed text-white/60 sm:text-lg">
-                <span className="sr-only">{SUBLINE}</span>
-                <span aria-hidden="true">
-                  <TypedText text={SUBLINE} shown={intro.subline} typing={typingSubline} />
-                </span>
+              <p
+                className={`max-w-lg text-base leading-relaxed text-white/60 transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none sm:text-lg ${
+                  intro.done ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+                }`}
+              >
+                {SUBLINE}
               </p>
             </div>
 
             {/* Key Details: fade in once the text has typed out */}
             <div
-              className={`flex flex-col sm:flex-row gap-6 text-sm transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${intro.done ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
+              className={`flex flex-col sm:flex-row gap-6 text-sm transition-[opacity,transform] duration-700 ease-out delay-150 motion-reduce:transition-none ${intro.done ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
             >
               <div className="flex items-start gap-3">
                 <div className="w-1 h-6 bg-accent dark:bg-yellow-300 rounded-full flex-shrink-0 mt-1" />

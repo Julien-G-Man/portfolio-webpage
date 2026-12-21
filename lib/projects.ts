@@ -103,8 +103,6 @@ const allProjects: Project[] = [
     slug: 'verimed',
     title: 'VeriMed',
     subtitle: 'AI-Powered Medicine Authenticity Risk Assessment',
-    blurb: 'Checks medicine packaging with OCR, barcodes, and reference data, then explains the risk in plain language.',
-    featured: true,
     category: 'Health Tech',
     date: 'May 2026',
     image: '/drugs-on-desk.jpg',

@@ -90,12 +90,46 @@ function useLogoOnDark() {
   return onDark
 }
 
+/** How far down the page before the bar starts hiding, in pixels. */
+const HIDE_AFTER = 120
+/** Scroll movement ignored as jitter, in pixels. */
+const SCROLL_JITTER = 6
+
+/** Hides the bar while scrolling down and brings it back on any scroll up. */
+function useHideOnScroll() {
+  const [hidden, setHidden] = useState(false)
+
+  useEffect(() => {
+    let last = window.scrollY
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      if (Math.abs(y - last) < SCROLL_JITTER) return
+      setHidden(y > last && y > HIDE_AFTER)
+      last = y
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    window.addEventListener('scroll', schedule, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  return hidden
+}
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
   const isHome = pathname === '/'
   const activeSection = useActiveSection(isHome)
   const logoOnDark = useLogoOnDark()
+  const scrolledAway = useHideOnScroll()
+  const hidden = scrolledAway && !isOpen
 
   const isActive = (item: NavItem) =>
     isHome ? activeSection === item.sectionId : Boolean(item.href && pathname.startsWith(item.href))
@@ -103,7 +137,11 @@ export function Header() {
   const pill = 'rounded-full border border-white/10 bg-neutral-900/85 shadow-lg shadow-black/20 backdrop-blur-md'
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+    <header
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+        hidden ? '-translate-y-[130%]' : 'translate-y-0'
+      }`}
+    >
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-4 lg:px-6">
         <HomeSectionLink
           sectionId="hero"
