@@ -33,7 +33,8 @@ export function Hero() {
           <div className="max-w-xl space-y-6 sm:space-y-8 lg:max-w-2xl">
             <div className="space-y-4">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                Julien Glory <span className="block sm:inline text-accent dark:text-yellow-300">Manana</span>
+                Julien Glory{' '}
+                <span className="mt-2 inline-block rounded-lg bg-gradient-to-b from-red-500 to-red-700 px-3 pb-1 pt-0.5 text-white shadow-lg shadow-red-900/30 sm:mt-0">Manana</span>
               </h1>
               <p className="text-lg sm:text-xl text-white/80 leading-relaxed">
                 I build AI systems that retrieve, reason, and act, and that can show their evidence.

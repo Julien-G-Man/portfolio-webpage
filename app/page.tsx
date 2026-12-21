@@ -22,11 +22,9 @@ export default function Home() {
         <About />
       </ScrollReveal>
       <ScrollReveal>
-        <Experience />
-      </ScrollReveal>
-      <ScrollReveal>
         <FeaturedProjects />
       </ScrollReveal>
+      <Experience />
       <Skills />
       <ScrollReveal>
         <Contact />

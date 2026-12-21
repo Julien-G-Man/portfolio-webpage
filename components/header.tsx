@@ -1,191 +1,169 @@
 'use client'
 
-import { Download, Github, Linkedin, Menu, X } from 'lucide-react'
-import { useState, useEffect } from 'react'
+import { Briefcase, Download, FolderGit2, Mail, Menu, User, X, Zap } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
+import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { HomeSectionLink } from '@/components/home-section-link'
 
-export function Header({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+const CV_PATH = '/Julien-Glory-Manana-Resume-June-2026.pdf'
+
+type NavItem = {
+  label: string
+  icon: LucideIcon
+  /** Home-page section this item scrolls to. */
+  sectionId: string
+  /** Set when the item opens its own page instead of scrolling. */
+  href?: string
+}
+
+const navItems: NavItem[] = [
+  { label: 'About', icon: User, sectionId: 'about' },
+  { label: 'Projects', icon: FolderGit2, sectionId: 'projects', href: '/projects' },
+  { label: 'Experience', icon: Briefcase, sectionId: 'experience' },
+  { label: 'Skills', icon: Zap, sectionId: 'skills' },
+  { label: 'Contact', icon: Mail, sectionId: 'contact' },
+]
+
+/** The last home-page section whose top has passed the middle of the viewport. */
+function useActiveSection(enabled: boolean) {
+  const [active, setActive] = useState<string | null>(null)
 
   useEffect(() => {
-    const handleScroll = () => {
-      // Change navbar when scrolled down 100px
-      setScrolled(window.scrollY > 100)
+    if (!enabled) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const middle = window.innerHeight * 0.5
+      let current: string | null = null
+      for (const item of navItems) {
+        const element = document.getElementById(item.sectionId)
+        if (element && element.getBoundingClientRect().top <= middle) current = item.sectionId
+      }
+      setActive(current)
     }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      cancelAnimationFrame(frame)
+    }
+  }, [enabled])
 
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  return active
+}
 
-  const isSolid = alwaysSolid || scrolled
+export function Header() {
+  const [isOpen, setIsOpen] = useState(false)
+  const pathname = usePathname()
+  const isHome = pathname === '/'
+  const activeSection = useActiveSection(isHome)
+
+  const isActive = (item: NavItem) =>
+    isHome ? activeSection === item.sectionId : Boolean(item.href && pathname.startsWith(item.href))
+
+  const pill = 'rounded-full border border-white/10 bg-neutral-900/85 shadow-lg shadow-black/20 backdrop-blur-md'
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent
-      ${isSolid
-        ? 'dark:bg-black/40 bg-white/70 backdrop-blur-md' 
-        : 'dark:bg-black/0 bg-white/0 backdrop-blur-none'
-      }`}>
-      <nav className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-4 lg:px-6">
         <HomeSectionLink
           sectionId="hero"
-          className={`text-xl md:text-2xl font-bold transition-colors duration-300 leading-tight text-left whitespace-normal
-            ${isSolid ? 'text-accent' : 'text-white'}`}
+          className={`pointer-events-auto px-5 py-1.5 font-[family-name:var(--font-script)] text-2xl leading-none text-white md:text-3xl ${pill}`}
         >
-          <span className="block md:inline">Julien G.</span>
-          <span className="block md:inline md:ml-1">Manana</span>
+          Julien G. Manana
         </HomeSectionLink>
 
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-6">
-          <HomeSectionLink
-            sectionId="about"
-            className={`text-sm font-medium transition-colors duration-300 hover:text-accent
-              ${isSolid ? 'text-black dark:text-white' : 'text-white'}`}
-          >
-            About
-          </HomeSectionLink>
-          <HomeSectionLink
-            sectionId="experience"
-            className={`text-sm font-medium transition-colors duration-300 hover:text-accent
-              ${isSolid ? 'text-black dark:text-white' : 'text-white'}`}
-          >
-            Experience
-          </HomeSectionLink>
-          <a
-            href="/projects"
-            className={`text-sm font-medium transition-colors duration-300 hover:text-accent
-              ${isSolid ? 'text-black dark:text-white' : 'text-white'}`}
-          >
-            Projects
-          </a>
-          <HomeSectionLink
-            sectionId="skills"
-            className={`text-sm font-medium transition-colors duration-300 hover:text-accent
-              ${isSolid ? 'text-black dark:text-white' : 'text-white'}`}
-          >
-            Skills
-          </HomeSectionLink>
-          <HomeSectionLink
-            sectionId="contact"
-            className={`text-sm font-medium transition-colors duration-300 hover:text-accent
-              ${isSolid ? 'text-black dark:text-white' : 'text-white'}`}
-          >
-            Contact
-          </HomeSectionLink>
-          <a
-            href="/Julien-Glory-Manana-Resume-June-2026.pdf"
-            download
-            className={`inline-flex items-center gap-1 text-sm font-medium transition-colors duration-300 hover:text-accent
-              ${isSolid ? 'text-black dark:text-white' : 'text-white'}`}
-          >
-            CV
-            <Download size={16} />
-          </a>
-          <div className={`flex items-center gap-4 ml-4 pl-4 border-l transition-colors duration-300
-            ${isSolid ? 'border-black/20 dark:border-white/20' : 'border-white/20'}`}>
-            <a
-              href="https://github.com/Julien-G-Man"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`transition-colors duration-300 hover:text-accent
-                ${isSolid ? 'text-black dark:text-white' : 'text-white'}`}
-              aria-label="GitHub"
-            >
-              <Github size={20} />
-            </a>
-            <a
-              href="https://linkedin.com/in/julien-glory-manana"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`transition-colors duration-300 hover:text-accent
-                ${isSolid ? 'text-black dark:text-white' : 'text-white'}`}
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={20} />
-            </a>
-          </div>
+        {/* Desktop navigation */}
+        <div className={`pointer-events-auto hidden items-center gap-1 p-1.5 lg:flex ${pill}`}>
+          {navItems.map((item) => {
+            const Icon = item.icon
+            const className = `inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              isActive(item) ? 'bg-white/15 text-white' : 'text-white/65 hover:text-white'
+            }`
+            const content = (
+              <>
+                <Icon size={16} aria-hidden="true" />
+                {item.label}
+              </>
+            )
+            return item.href ? (
+              <a key={item.label} href={item.href} className={className}>
+                {content}
+              </a>
+            ) : (
+              <HomeSectionLink key={item.label} sectionId={item.sectionId} className={className}>
+                {content}
+              </HomeSectionLink>
+            )
+          })}
         </div>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className={`lg:hidden transition-colors duration-300 hover:text-accent
-            ${isSolid ? 'text-black dark:text-white' : 'text-white'}`}
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="pointer-events-auto flex items-center gap-2">
+          <a
+            href={CV_PATH}
+            download
+            className="hidden items-center gap-3 rounded-full bg-neutral-100 py-1.5 pl-1.5 pr-5 text-sm font-semibold text-neutral-900 shadow-lg shadow-black/20 transition-colors hover:bg-white sm:inline-flex"
+          >
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-white">
+              <Download size={16} aria-hidden="true" />
+            </span>
+            Download CV
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            className={`grid h-12 w-12 place-items-center text-white lg:hidden ${pill}`}
+            aria-label="Toggle menu"
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </nav>
 
-      {/* Mobile Navigation */}
+      {/* Mobile navigation */}
       {isOpen && (
-        <div className="lg:hidden absolute right-4 top-full mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-xl border border-border bg-background p-2 shadow-2xl">
-          <nav className="flex flex-col gap-1">
-            <HomeSectionLink
-              sectionId="about"
-              onNavigate={() => setIsOpen(false)}
-              className="rounded-none px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-accent"
-            >
-              About
-            </HomeSectionLink>
-            <HomeSectionLink
-              sectionId="experience"
-              onNavigate={() => setIsOpen(false)}
-              className="rounded-none px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-accent"
-            >
-              Experience
-            </HomeSectionLink>
+        <div className="pointer-events-auto absolute right-4 top-full mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-3xl border border-white/10 bg-neutral-900/95 p-2 shadow-2xl backdrop-blur-md lg:hidden">
+          <div className="flex flex-col gap-1">
+            {navItems.map((item) => {
+              const Icon = item.icon
+              const className = `inline-flex items-center gap-3 rounded-full px-4 py-3 text-sm font-medium transition-colors ${
+                isActive(item) ? 'bg-white/15 text-white' : 'text-white/75 hover:bg-white/10 hover:text-white'
+              }`
+              const content = (
+                <>
+                  <Icon size={16} aria-hidden="true" />
+                  {item.label}
+                </>
+              )
+              return item.href ? (
+                <a key={item.label} href={item.href} onClick={() => setIsOpen(false)} className={className}>
+                  {content}
+                </a>
+              ) : (
+                <HomeSectionLink key={item.label} sectionId={item.sectionId} onNavigate={() => setIsOpen(false)} className={className}>
+                  {content}
+                </HomeSectionLink>
+              )
+            })}
             <a
-              href="/projects"
-              onClick={() => setIsOpen(false)}
-              className="rounded-none px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-accent"
-            >
-              Projects
-            </a>
-            <HomeSectionLink
-              sectionId="skills"
-              onNavigate={() => setIsOpen(false)}
-              className="rounded-none px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-accent"
-            >
-              Skills
-            </HomeSectionLink>
-            <HomeSectionLink
-              sectionId="contact"
-              onNavigate={() => setIsOpen(false)}
-              className="rounded-none px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-accent"
-            >
-              Contact
-            </HomeSectionLink>
-            <a
-              href="/Julien-Glory-Manana-Resume-June-2026.pdf"
+              href={CV_PATH}
               download
-              className="inline-flex items-center gap-2 rounded-none px-4 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary hover:text-accent"
+              className="mt-1 inline-flex items-center gap-3 rounded-full bg-neutral-100 py-1.5 pl-1.5 pr-5 text-sm font-semibold text-neutral-900"
             >
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-neutral-900 text-white">
+                <Download size={16} aria-hidden="true" />
+              </span>
               Download CV
-              <Download size={16} />
             </a>
-            <div className="mt-1 flex items-center gap-3 border-t border-border px-4 pt-3 pb-2">
-              <a
-                href="https://github.com/Julien-G-Man"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground transition-colors hover:text-accent"
-                aria-label="GitHub"
-              >
-                <Github size={20} />
-              </a>
-              <a
-                href="https://linkedin.com/in/julien-glory-manana"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground transition-colors hover:text-accent"
-                aria-label="LinkedIn"
-              >
-                <Linkedin size={20} />
-              </a>
-            </div>
-          </nav>
+          </div>
         </div>
       )}
     </header>

@@ -57,7 +57,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 
   return (
     <main className="bg-background">
-      <Header alwaysSolid />
+      <Header />
       <section className="border-b border-border bg-secondary/30 px-6 py-16 lg:px-12 lg:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2 lg:items-start">
           <div className="order-1 lg:order-1">

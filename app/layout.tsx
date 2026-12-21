@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Dancing_Script, Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-context'
 import './globals.css'
 
 const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const scriptFont = Dancing_Script({ subsets: ["latin"], weight: ["700"], variable: "--font-script" });
 
 export const metadata: Metadata = {
   title: 'Julien Glory Manana | AI/ML and Agents',
@@ -161,7 +162,7 @@ export default function RootLayout({
         ))}
         <meta name="author" content="Julien Glory Manana" />
       </head>
-      <body className="font-sans antialiased">
+      <body className={`${scriptFont.variable} font-sans antialiased`}>
         <ThemeProvider>
           {children}
         </ThemeProvider>
