@@ -45,7 +45,7 @@ const allProjects: Project[] = [
     featured: true,
     category: 'AI/ML and Agents',
     date: 'November 2026 - Present',
-    image: '/backend_dev.jpg',
+    image: '/keystone-code.jpg',
     summary: 'Evidence-grounded knowledge infrastructure for AI agents: document ingestion, hybrid and graph retrieval, and a bounded agent that answers with verified citations.',
     description: 'Keystone gives AI agents access to knowledge they can retrieve, trace, and verify instead of relying on what a model remembers. It parses documents with Docling, chunks and indexes them across lexical, vector, and graph stores, and exposes retrieval through a FastAPI service and an MCP server. A LangGraph agent selects between hybrid search and knowledge-graph search, collects evidence, and then passes its draft through a finalization stage that checks every citation against the retrieved chunk IDs and rejects unsupported claims, abstaining when the evidence does not support an answer.',
     highlights: ['Hybrid retrieval: BM25 on PostgreSQL/ParadeDB plus Qdrant vector search, fused with Reciprocal Rank Fusion and reranked by a cross-encoder', 'Knowledge graph of entities and relationships extracted at ingestion and stored in Neo4j with links back to source chunks', 'Bounded LangGraph agent: five decisions by default, repeated tool calls with the same query rejected', 'Answer finalization that verifies citations and claims against retrieved evidence, with abstention', 'Memory service with Redis for recent conversation turns and pgvector for long-term memories', 'Exposed through both a FastAPI API and an MCP server, with tests running in GitHub Actions'],
