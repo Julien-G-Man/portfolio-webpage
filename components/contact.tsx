@@ -74,11 +74,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" data-nav-dark className="relative bg-[#1a1a1a] pb-24 pt-40 lg:pb-32 lg:pt-64">
-      {/* Blends in from the light section above and out into the footer, inside the padding */}
-      <div data-nav-light className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background to-transparent lg:h-64" />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#252525] lg:h-32" />
-      <div className="relative mx-auto grid max-w-6xl gap-16 px-6 lg:grid-cols-[1fr_1fr] lg:gap-20 lg:px-12">
+    <section id="contact" data-nav-dark className="bg-[#1a1a1a] py-24 lg:py-32">
+      <div className="mx-auto grid max-w-6xl gap-16 px-6 lg:grid-cols-[1fr_1fr] lg:gap-20 lg:px-12">
         {/* Left: the invitation */}
         <div className="flex flex-col">
           <h2 className="text-4xl font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-5xl lg:text-6xl">

@@ -7,7 +7,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer data-nav-dark className="overflow-hidden bg-[#252525] text-white">
+    <footer data-nav-dark className="overflow-hidden border-t border-white/15 bg-[#252525] text-white">
       <div className="max-w-6xl mx-auto px-6 lg:px-12 pt-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Brand Section */}

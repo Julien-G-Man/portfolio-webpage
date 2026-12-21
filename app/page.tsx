@@ -24,8 +24,12 @@ export default function Home() {
       </ScrollReveal>
       <Experience />
       <Skills />
-      <Contact />
-      <Footer />
+      <ScrollReveal>
+        <Contact />
+      </ScrollReveal>
+      <ScrollReveal>
+        <Footer />
+      </ScrollReveal>
     </main>
   )
 }

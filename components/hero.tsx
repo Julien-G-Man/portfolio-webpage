@@ -158,9 +158,6 @@ export function Hero() {
         style={{ pointerEvents: 'none' }}
       />
 
-      {/* Fades the bottom of the photo into the About section */}
-      <div className="absolute inset-x-0 bottom-0 z-[15] h-48 bg-gradient-to-b from-transparent to-[#1a1a1a]" />
-
       {/* Dark gradient overlay from left to right */}
       <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent via-[65%] to-transparent z-10 lg:from-black/96 lg:via-black/78 lg:via-[15%]" />
 
