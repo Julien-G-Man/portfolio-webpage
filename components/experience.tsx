@@ -45,7 +45,7 @@ export function Experience() {
         <div className="lg:sticky lg:top-32 lg:self-start">
           <h2 className="text-4xl font-bold leading-[1.05] text-foreground lg:text-6xl">Experience</h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/75">
-            Where I&apos;ve been learning by building: an AI support prototype during an internship, an applied AI/ML fellowship, and the tech side of student-led projects.
+            An AI support agent for MTN Mobile Money that won stakeholder buy-in, technical lead on a learning platform for Deaf and hard-of-hearing students, and an applied AI/ML fellowship in RAG, agents, and fine-tuning.
           </p>
           <div className="mt-10 flex flex-wrap gap-x-10 gap-y-3 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
             <span>Engineering</span>
