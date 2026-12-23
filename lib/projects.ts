@@ -33,6 +33,8 @@ export type Project = {
   live: string
   /** Add this to a project to show an Architecture section on its page. */
   diagram?: ProjectDiagram
+  /** Path of an in-browser playground for this project, e.g. '/playground/nanonet'. */
+  playground?: string
 }
 
 /** Every project, in display order. The projects page, home page, project pages and sitemap all read from here. */
@@ -55,6 +57,7 @@ const allProjects: Project[] = [
   },
   {
     slug: 'nanonet',
+    playground: '/playground/nanonet',
     title: 'NanoNet',
     subtitle: 'Neural Network Framework from Scratch',
     blurb: 'A NumPy neural network framework with its own autodiff engine and Adam optimizer.',

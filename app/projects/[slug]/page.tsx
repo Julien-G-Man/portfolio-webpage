@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github, Play } from 'lucide-react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Header } from '@/components/header'
@@ -77,6 +77,8 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
           <div className="order-4 flex flex-wrap gap-3 lg:col-span-2">
             {project.github !== '#' && <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-semibold text-background"><Github size={17} /> Repository</a>}
             {project.live !== '#' && <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-5 py-3 font-semibold text-foreground"><ArrowUpRight size={17} /> Live project</a>}
+            {/* A full page load, not <Link>: the playground's isolation headers only apply to a fresh document. */}
+            {project.playground && <a href={project.playground} className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 font-semibold text-background"><Play size={17} /> Try it in the playground</a>}
           </div>
         </div>
       </section>
