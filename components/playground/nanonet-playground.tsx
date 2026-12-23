@@ -224,8 +224,8 @@ export function NanoNetPlayground() {
                     around the data. Spiral is the hard one.
                   </p>
                   <Legend items={[{ colour: 'bg-accent', label: 'Class A' }, { colour: 'bg-neutral-200', label: 'Class B' }]} />
-                  <div className="mt-5 flex justify-center">
-                    <BoundaryPlot points={visual.points} labels={visual.labels} boundary={visual.boundary} size={480} />
+                  <div className="mt-5">
+                    <BoundaryPlot points={visual.points} labels={visual.labels} boundary={visual.boundary} />
                   </div>
                 </div>
               ) : (

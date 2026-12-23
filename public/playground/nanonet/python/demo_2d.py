@@ -8,7 +8,7 @@ from nanonet import MLP
 import playground
 
 GRID = 64      # the background is a GRID x GRID mesh of predictions
-EXTENT = 1.5   # the plot spans -EXTENT..EXTENT on both axes
+EXTENT = 1.25  # the plot spans -EXTENT..EXTENT on both axes
 
 
 def make_dataset(kind, n=300, noise=0.1, seed=0):
@@ -23,7 +23,7 @@ def make_dataset(kind, n=300, noise=0.1, seed=0):
         t = rng.uniform(0, np.pi, n // 2)
         upper = np.c_[np.cos(t), np.sin(t)]
         lower = np.c_[1 - np.cos(t), 0.5 - np.sin(t)]
-        X = (np.r_[upper, lower] - [0.5, 0.25]) / 1.2
+        X = (np.r_[upper, lower] - [0.5, 0.25]) / 1.45
         y = np.r_[np.zeros(n // 2), np.ones(n // 2)].astype(int)
     else:  # two interleaved spirals
         r = np.linspace(0.05, 1, n // 2)
