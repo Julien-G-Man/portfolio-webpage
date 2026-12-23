@@ -38,10 +38,7 @@ def draw():
 def on_step(epoch, step, loss):
     progress.update(epoch=epoch + 1, step=step)
     recent_losses.append(loss)
-    action = playground.control()
-    if action == playground.DRAW:
-        draw()
-    return action != playground.STOP
+    return playground.tick(draw)
 
 
 draw()  # the untrained model
