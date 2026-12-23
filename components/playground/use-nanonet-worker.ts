@@ -43,34 +43,60 @@ export function useNanoNetWorker(onFrame: (frame: Frame) => void, enabled: boole
     setStatus('loading')
     setStatusText('Starting')
 
-    const worker = new Worker('/playground/nanonet/worker.mjs', { type: 'module' })
-    workerRef.current = worker
-    worker.onmessage = ({ data }) => {
-      switch (data.type) {
-        case 'status':
-          setStatusText(data.text)
-          break
-        case 'ready':
-          setStatus('ready')
-          break
-        case 'frame':
-          onFrameRef.current({ kind: data.kind, values: data.values, arrays: data.arrays })
-          break
-        case 'done':
-          setStatus('ready')
-          break
-        case 'error':
-          setError(data.message)
-          setStatus('error')
-          break
-      }
-    }
-    worker.onerror = (event) => {
-      setError(event.message || 'The playground could not start.')
+    let worker: Worker | null = null
+    let blobUrl: string | null = null
+    let cancelled = false
+    const fail = (message: string) => {
+      setError(message)
       setStatus('error')
     }
+
+    // Started from a blob: URL rather than the file's own URL. A worker on a
+    // cross-origin isolated page must itself be served with COEP headers, and
+    // hosts don't always add them to static files (Netlify's CDN doesn't
+    // apply next.config headers there). A blob worker inherits the page's.
+    fetch('/playground/nanonet/worker.mjs')
+      .then((response) => {
+        if (!response.ok) throw new Error(`The playground's worker failed to load (${response.status}).`)
+        return response.text()
+      })
+      .then((code) => {
+        if (cancelled) return
+        blobUrl = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }))
+        worker = new Worker(blobUrl, { type: 'module' })
+        workerRef.current = worker
+        attach(worker)
+      })
+      .catch((reason) => !cancelled && fail(String(reason?.message ?? reason)))
+
+    const attach = (worker: Worker) => {
+      worker.onmessage = ({ data }) => {
+        switch (data.type) {
+          case 'status':
+            setStatusText(data.text)
+            break
+          case 'ready':
+            setStatus('ready')
+            break
+          case 'frame':
+            onFrameRef.current({ kind: data.kind, values: data.values, arrays: data.arrays })
+            break
+          case 'done':
+            setStatus('ready')
+            break
+          case 'error':
+            setError(data.message)
+            setStatus('error')
+            break
+        }
+      }
+      worker.onerror = (event) => fail(event.message || 'The playground could not start. Try reloading the page.')
+    }
+
     return () => {
-      worker.terminate()
+      cancelled = true
+      worker?.terminate()
+      if (blobUrl) URL.revokeObjectURL(blobUrl)
       workerRef.current = null
     }
   }, [enabled, generation])

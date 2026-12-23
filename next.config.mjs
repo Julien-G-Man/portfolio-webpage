@@ -1,3 +1,5 @@
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants.js'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   typescript: {
@@ -23,4 +25,10 @@ const nextConfig = {
   },
 }
 
-export default nextConfig
+export default async function config(phase) {
+  // Put Pyodide into public/ for the playground (see scripts/copy-pyodide.mjs).
+  if (phase === PHASE_PRODUCTION_BUILD || phase === PHASE_DEVELOPMENT_SERVER) {
+    await import('./scripts/copy-pyodide.mjs')
+  }
+  return nextConfig
+}

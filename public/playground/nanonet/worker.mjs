@@ -6,9 +6,12 @@
 // Worker -> page: { type: 'status', text } while loading, then { type: 'ready' };
 //   { type: 'frame', kind, values, arrays } for each playground.send() call;
 //   { type: 'done' } or { type: 'error', message } when a run ends.
-import { loadPyodide } from '/playground/pyodide/pyodide.mjs'
-
-const BASE = '/playground/nanonet/'
+//
+// The page starts this file from a blob: URL (see use-nanonet-worker.ts), so
+// every path here is made absolute: relative URLs do not resolve in a blob.
+const ORIGIN = self.location.origin
+const PYODIDE = ORIGIN + '/playground/pyodide/'
+const BASE = ORIGIN + '/playground/nanonet/'
 const PYTHON_FILES = [
   'playground.py',
   'nanonet/__init__.py',
@@ -100,7 +103,8 @@ let mnistLoaded = false
 
 const ready = (async () => {
   self.postMessage({ type: 'status', text: 'Loading Python' })
-  const pyodide = await loadPyodide({ indexURL: '/playground/pyodide/' })
+  const { loadPyodide } = await import(PYODIDE + 'pyodide.mjs')
+  const pyodide = await loadPyodide({ indexURL: PYODIDE })
   self.postMessage({ type: 'status', text: 'Loading NumPy' })
   await pyodide.loadPackage('numpy')
   self.postMessage({ type: 'status', text: 'Loading NanoNet' })
