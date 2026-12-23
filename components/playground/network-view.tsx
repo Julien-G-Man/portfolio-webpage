@@ -153,14 +153,13 @@ export function NetworkView({
   latest.current = { params, examples, labels }
   const [caption, setCaption] = useState<{ truth: string; guess: string; confidence: number } | null>(null)
 
-  const height = pooled ? 520 : 420
-
   useEffect(() => {
     const canvas = canvasRef.current
     const wrapper = wrapperRef.current
     if (!canvas || !wrapper) return
     const context = canvas.getContext('2d')!
     let width = 0
+    let height = 0
     let frame = 0
     let visible = true
     let exampleIndex = -1
@@ -173,6 +172,9 @@ export function NetworkView({
 
     const resize = () => {
       width = wrapper.clientWidth
+      // Shorter on narrow screens, so it fits a phone held sideways.
+      const tallest = pooled ? 520 : 420
+      height = Math.round(Math.min(tallest, window.innerHeight - 24, Math.max(260, width * (pooled ? 0.55 : 0.45))))
       const scale = window.devicePixelRatio || 1
       canvas.width = width * scale
       canvas.height = height * scale
@@ -221,7 +223,7 @@ export function NetworkView({
       const left = pooled ? width * 0.2 : width * 0.16
       const inputNodes = column(pass.inputs.length, left, top, bottom)
       const hiddenNodes = column(nHidden, width * 0.52, top, bottom)
-      const outputNodes = column(outputNames.length, width * 0.84, top + (bottom - top) * 0.12, bottom - (bottom - top) * 0.12)
+      const outputNodes = column(outputNames.length, Math.min(width * 0.84, width - 130), top + (bottom - top) * 0.12, bottom - (bottom - top) * 0.12)
 
       // Faint resting lines show the weights themselves (pooled for MNIST).
       const restingIn = pooled ? new Float32Array(49 * nHidden) : params.W1.data
@@ -314,6 +316,12 @@ export function NetworkView({
       if (!frame) frame = requestAnimationFrame(draw)
     })
     resizeObserver.observe(wrapper)
+    // Turning a phone changes the screen's height without changing this panel's width.
+    const onWindowResize = () => {
+      resize()
+      if (!frame) frame = requestAnimationFrame(draw)
+    }
+    window.addEventListener('resize', onWindowResize)
     // Only animate while the panel is on screen.
     const visibility = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
@@ -325,10 +333,11 @@ export function NetworkView({
     return () => {
       cancelAnimationFrame(frame)
       resizeObserver.disconnect()
+      window.removeEventListener('resize', onWindowResize)
       visibility.disconnect()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [height, inputSize, pooled, outputNames, inputNames])
+  }, [inputSize, pooled, outputNames, inputNames])
 
   return (
     <div>

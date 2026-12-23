@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowLeft, Pause, Play, SkipForward, Square } from 'lucide-react'
+import { ArrowLeft, Pause, Play, Smartphone, SkipForward, Square } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CodePanel } from './code-panel'
 import { LossChart, type HistoryPoint } from './loss-chart'
@@ -83,20 +83,30 @@ const EMPTY: Visual = {
   testAccuracy: null,
 }
 
-function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState<boolean | null>(null)
+/** A phone held upright: the playground asks to be turned sideways. Matches Tailwind's max-sm:portrait. */
+const UPRIGHT_PHONE = '(orientation: portrait) and (max-width: 639px)'
+
+/**
+ * Whether the playground has been on screen yet. Python (about 16 MB) only
+ * loads from then on, so an upright phone that never turns doesn't download
+ * it; turning back upright later keeps any training going.
+ */
+function useHasBeenShown() {
+  const [shown, setShown] = useState(false)
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 1024px)')
-    const update = () => setIsDesktop(query.matches)
+    const query = window.matchMedia(UPRIGHT_PHONE)
+    const update = () => {
+      if (!query.matches) setShown(true)
+    }
     update()
     query.addEventListener('change', update)
     return () => query.removeEventListener('change', update)
   }, [])
-  return isDesktop
+  return shown
 }
 
 export function NanoNetPlayground() {
-  const isDesktop = useIsDesktop()
+  const shown = useHasBeenShown()
   const [demo, setDemo] = useState<Demo>('2d')
   const [dataset, setDataset] = useState('moons')
   const [settings, setSettings] = useState({
@@ -134,7 +144,7 @@ export function NanoNetPlayground() {
     }
   }, [])
 
-  const worker = useNanoNetWorker(onFrame, isDesktop === true)
+  const worker = useNanoNetWorker(onFrame, shown)
   const busy = worker.status === 'running' || worker.status === 'paused'
   const spec = DEMOS[demo]
   const current = settings[demo]
@@ -174,40 +184,31 @@ export function NanoNetPlayground() {
   )
 
   return (
-    <section className="mx-auto max-w-6xl px-6 pb-24 pt-32 lg:px-12">
+    <section className="mx-auto max-w-6xl px-4 pb-24 pt-24 sm:px-6 lg:px-12 lg:pt-32">
       <Link href="/projects/nanonet" className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-accent">
         <ArrowLeft size={16} />
         NanoNet project
       </Link>
-      <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-[-0.02em] text-foreground lg:text-6xl">
+      <h1 className="mt-6 text-3xl font-bold leading-[1.05] tracking-[-0.02em] text-foreground sm:text-4xl lg:text-6xl">
         NanoNet <span className="text-accent">Playground</span>
       </h1>
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+      <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground lg:text-lg">
         Watch a neural network I built from scratch in NumPy learn, live. It runs entirely in your browser through
         Pyodide, with nothing sent to a server.
       </p>
 
-      {isDesktop === false && (
-        <div className="mt-12 rounded-2xl border border-border bg-secondary/40 p-8">
-          <h2 className="text-xl font-bold text-foreground">Open this on a laptop</h2>
-          <p className="mt-2 max-w-xl text-muted-foreground">
-            The playground trains a network in your browser and needs a larger screen. On a phone, you can read the
-            code on GitHub in the meantime.
-          </p>
-          <a
-            href="https://github.com/Julien-G-Man/nanonet"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background"
-          >
-            NanoNet on GitHub
-          </a>
-        </div>
-      )}
+      {/* Shown and hidden by CSS, so it is right from the first paint. */}
+      <div className="mt-10 hidden flex-col items-center rounded-2xl border border-border bg-secondary/40 px-6 py-10 text-center max-sm:portrait:flex">
+        <Smartphone size={36} className="rotate-90 text-accent" aria-hidden />
+        <h2 className="mt-5 text-xl font-bold text-foreground">Turn your phone sideways</h2>
+        <p className="mt-2 max-w-sm text-muted-foreground">
+          The playground needs the width of landscape. Rotate your phone and it will appear here.
+        </p>
+        <p className="mt-4 text-xs text-muted-foreground">It downloads about 16 MB of Python the first time.</p>
+      </div>
 
-      {isDesktop && (
-        <>
-          <div role="tablist" aria-label="Demos" className="mt-12 inline-flex gap-1 rounded-full border border-border p-1">
+      <div className="max-sm:portrait:hidden">
+          <div role="tablist" aria-label="Demos" className="mt-8 lg:mt-12 inline-flex gap-1 rounded-full border border-border p-1">
             {(Object.keys(DEMOS) as Demo[]).map((key) => (
               <button
                 key={key}
@@ -224,9 +225,9 @@ export function NanoNetPlayground() {
             ))}
           </div>
 
-          <div className="mt-8 grid grid-cols-[1fr_320px] gap-8">
+          <div className="mt-6 grid gap-4 sm:grid-cols-[1fr_240px] lg:mt-8 lg:grid-cols-[1fr_320px] lg:gap-8">
             {/* Visualisation */}
-            <div className="min-w-0 rounded-2xl border border-border p-6">
+            <div className="min-w-0 rounded-2xl border border-border p-4 lg:p-6">
               {demo === '2d' ? (
                 <div>
                   <p className="text-sm leading-relaxed text-muted-foreground">
@@ -270,7 +271,7 @@ export function NanoNetPlayground() {
             </div>
 
             {/* Controls */}
-            <aside className="space-y-6 rounded-2xl border border-border p-6">
+            <aside className="space-y-5 rounded-2xl border border-border p-4 lg:space-y-6 lg:p-6">
               {worker.status === 'loading' && (
                 <p className="rounded-xl bg-secondary/60 p-3 text-sm text-muted-foreground" role="status">
                   {worker.statusText}… The first visit downloads about 16 MB of Python.
@@ -379,7 +380,7 @@ export function NanoNetPlayground() {
             </aside>
           </div>
 
-          <div className="mt-8 rounded-2xl border border-border p-6">
+          <div className="mt-4 rounded-2xl border border-border p-4 lg:mt-8 lg:p-6">
             <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">Inside the network</h2>
             <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
               {demo === '2d'
@@ -420,8 +421,7 @@ export function NanoNetPlayground() {
               <CodePanel files={codeFiles} />
             </div>
           </div>
-        </>
-      )}
+      </div>
     </section>
   )
 }

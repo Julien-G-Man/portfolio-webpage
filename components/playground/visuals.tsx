@@ -159,7 +159,7 @@ export function NeuronGrid({ weights, columns = 8, tile = 56 }: { weights: { dat
   return (
     <canvas
       ref={canvasRef}
-      style={{ width: (width * tile) / 28, imageRendering: 'pixelated' }}
+      style={{ width: (width * tile) / 28, maxWidth: '100%', height: 'auto', imageRendering: 'pixelated' }}
       aria-label={`Incoming weights of the ${hidden} hidden neurons`}
       role="img"
     />
@@ -178,7 +178,7 @@ export function DigitPredictions({
 }) {
   if (!images || !labels) return null
   return (
-    <div className="grid grid-cols-8 gap-3">
+    <div className="grid grid-cols-8 gap-1.5 sm:gap-3">
       {Array.from(labels).map((label, i) => {
         const probs = probabilities?.subarray(i * 10, i * 10 + 10)
         let guess = -1
@@ -191,7 +191,7 @@ export function DigitPredictions({
         })
         const correct = guess === label
         return (
-          <figure key={i} className="flex flex-col items-center gap-1.5">
+          <figure key={i} className="flex min-w-0 flex-col items-center gap-1.5">
             <Digit pixels={images.subarray(i * 784, i * 784 + 784)} />
             <figcaption className="flex w-full flex-col items-center gap-1">
               <span className={`text-sm font-bold tabular-nums ${guess < 0 ? 'text-muted-foreground' : correct ? 'text-emerald-400' : 'text-accent'}`}>
@@ -227,5 +227,5 @@ function Digit({ pixels }: { pixels: Float32Array }) {
     }
     context.putImageData(image, 0, 0)
   }, [pixels])
-  return <canvas ref={canvasRef} width={28} height={28} className="h-12 w-12 rounded-md border border-border" style={{ imageRendering: 'pixelated' }} />
+  return <canvas ref={canvasRef} width={28} height={28} className="aspect-square w-full max-w-12 rounded-md border border-border" style={{ imageRendering: 'pixelated' }} />
 }
