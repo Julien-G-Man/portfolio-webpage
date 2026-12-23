@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 const statement =
-  "Two years turning curiosity into working AI: agents that use tools, retrieval that cites its sources, and the backends that keep them running. From Congo to Kumasi, studying Computer Science at KNUST as a Mastercard Foundation Scholar, and building for problems people actually face."
+  "Two years of learning AI by building it: small agents, retrieval that cites its sources, and the backends they run on. Each project teaches me what the last one couldn't. From Congo to Kumasi, studying Computer Science at KNUST as a Mastercard Foundation Scholar."
 
 const words = statement.split(' ')
 

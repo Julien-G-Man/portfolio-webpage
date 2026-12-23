@@ -39,9 +39,9 @@ function useScrollZoom() {
 }
 
 const HEADLINE: { text: string; accent?: boolean }[] = [
-  { text: 'I build AI ' },
-  { text: 'systems', accent: true },
-  { text: ' that show their work.' }
+  { text: 'Building my way into ' },
+  { text: 'AI', accent: true },
+  { text: ', one project at a time.' }
 ]
 const HEADLINE_TEXT = HEADLINE.map((part) => part.text).join('')
 const SUBLINE = 'Emerging AI/ML engineer building retrieval-grounded agents, knowledge systems, and the backends behind them.'
