@@ -2,10 +2,14 @@
 
 import { useEffect, useRef } from 'react'
 
-/** Class colours: the site's red for class 0, near-black for class 1. */
-const CLASS_0 = [196, 20, 20] as const
-const CLASS_1 = [38, 38, 38] as const
-const WHITE = [255, 255, 255] as const
+/**
+ * Drawn for the playground's dark panels: red for class 0 (a lighter shade of
+ * the site's red, to read on black), light grey for class 1.
+ */
+const CLASS_0 = [229, 57, 53] as const
+const CLASS_1 = [229, 229, 229] as const
+/** The panel background, #141414. */
+const BASE = [20, 20, 20] as const
 
 const mix = (a: readonly number[], b: readonly number[], t: number) => a.map((value, i) => value + (b[i] - value) * t)
 
@@ -40,7 +44,7 @@ export function BoundaryPlot({
     const context = canvas.getContext('2d')
     if (!context) return
     context.setTransform(scale, 0, 0, scale, 0, 0)
-    context.fillStyle = '#fafafa'
+    context.fillStyle = `rgb(${BASE.join(',')})`
     context.fillRect(0, 0, size, size)
 
     if (boundary) {
@@ -55,8 +59,8 @@ export function BoundaryPlot({
         const meshRow = GRID - 1 - row
         for (let col = 0; col < GRID; col++) {
           const p = boundary[meshRow * GRID + col]
-          const strength = Math.min(1, Math.abs(p - 0.5) * 2) * (p > 0.5 ? 0.3 : 0.4)
-          const colour = mix(WHITE, mix(CLASS_0, CLASS_1, p), strength)
+          const strength = Math.min(1, Math.abs(p - 0.5) * 2) * (p > 0.5 ? 0.22 : 0.35)
+          const colour = mix(BASE, mix(CLASS_0, CLASS_1, p), strength)
           const offset = (row * GRID + col) * 4
           image.data[offset] = colour[0]
           image.data[offset + 1] = colour[1]
@@ -78,7 +82,7 @@ export function BoundaryPlot({
         context.fillStyle = `rgb(${(labels[i] > 0.5 ? CLASS_1 : CLASS_0).join(',')})`
         context.fill()
         context.lineWidth = 1.5
-        context.strokeStyle = '#ffffff'
+        context.strokeStyle = `rgb(${BASE.join(',')})`
         context.stroke()
       }
     }
@@ -97,7 +101,7 @@ export function BoundaryPlot({
 
 /**
  * One 28x28 tile per hidden neuron, showing the weights from every input
- * pixel: red where a dark pixel excites the neuron, black where it inhibits.
+ * pixel: red where ink excites the neuron, grey where it inhibits.
  * Each tile is scaled to its own largest weight.
  */
 export function NeuronGrid({ weights, columns = 8, tile = 56 }: { weights: { data: Float32Array; shape: number[] } | null; columns?: number; tile?: number }) {
@@ -123,7 +127,7 @@ export function NeuronGrid({ weights, columns = 8, tile = 56 }: { weights: { dat
       const top = Math.floor(neuron / columns) * 30
       for (let pixel = 0; pixel < 784; pixel++) {
         const value = weights.data[pixel * hidden + neuron] / largest
-        const colour = mix(WHITE, value >= 0 ? CLASS_0 : CLASS_1, Math.min(1, Math.abs(value)))
+        const colour = mix(BASE, value >= 0 ? CLASS_0 : CLASS_1, Math.min(1, Math.abs(value)))
         const offset = ((top + Math.floor(pixel / 28)) * width + left + (pixel % 28)) * 4
         image.data[offset] = colour[0]
         image.data[offset + 1] = colour[1]
@@ -173,12 +177,12 @@ export function DigitPredictions({
           <figure key={i} className="flex flex-col items-center gap-1.5">
             <Digit pixels={images.subarray(i * 784, i * 784 + 784)} />
             <figcaption className="flex w-full flex-col items-center gap-1">
-              <span className={`text-sm font-bold tabular-nums ${guess < 0 ? 'text-muted-foreground' : correct ? 'text-emerald-600' : 'text-accent'}`}>
+              <span className={`text-sm font-bold tabular-nums ${guess < 0 ? 'text-muted-foreground' : correct ? 'text-emerald-400' : 'text-accent'}`}>
                 {guess < 0 ? '–' : guess}
               </span>
               <span className="h-1 w-full overflow-hidden rounded-full bg-border">
                 <span
-                  className={`block h-full rounded-full transition-[width] duration-150 ${correct ? 'bg-emerald-600' : 'bg-accent'}`}
+                  className={`block h-full rounded-full transition-[width] duration-150 ${correct ? 'bg-emerald-400' : 'bg-accent'}`}
                   style={{ width: `${Math.round(confidence * 100)}%` }}
                 />
               </span>
@@ -198,7 +202,7 @@ function Digit({ pixels }: { pixels: Float32Array }) {
     const context = canvas.getContext('2d')!
     const image = context.createImageData(28, 28)
     for (let i = 0; i < 784; i++) {
-      const ink = 255 - Math.round(pixels[i] * 255)
+      const ink = Math.round(pixels[i] * 255)
       image.data[i * 4] = ink
       image.data[i * 4 + 1] = ink
       image.data[i * 4 + 2] = ink

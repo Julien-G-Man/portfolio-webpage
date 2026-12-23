@@ -223,7 +223,7 @@ export function NanoNetPlayground() {
                     every spot: the stronger the colour, the more certain it is. Press Train and watch the boundary bend
                     around the data. Spiral is the hard one.
                   </p>
-                  <Legend items={[{ colour: 'bg-accent', label: 'Class A' }, { colour: 'bg-neutral-800', label: 'Class B' }]} />
+                  <Legend items={[{ colour: 'bg-accent', label: 'Class A' }, { colour: 'bg-neutral-200', label: 'Class B' }]} />
                   <div className="mt-5 flex justify-center">
                     <BoundaryPlot points={visual.points} labels={visual.labels} boundary={visual.boundary} size={480} />
                   </div>
@@ -242,7 +242,7 @@ export function NanoNetPlayground() {
                         <p className="text-sm text-muted-foreground">Press Train to start.</p>
                       )}
                     </div>
-                    <Legend items={[{ colour: 'bg-accent', label: 'Excites the neuron' }, { colour: 'bg-neutral-800', label: 'Inhibits it' }]} />
+                    <Legend items={[{ colour: 'bg-accent', label: 'Excites the neuron' }, { colour: 'bg-neutral-200', label: 'Inhibits it' }]} />
                   </div>
                   <div>
                     <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">Its guesses on unseen digits</h2>

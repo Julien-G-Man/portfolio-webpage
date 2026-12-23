@@ -53,6 +53,7 @@ export function CodePanel({ files }: { files: { path: string; label: string }[] 
       <CodeMirror
         value={sources[active] ?? ''}
         extensions={extensions}
+        theme="dark"
         editable={false}
         readOnly
         maxHeight="460px"

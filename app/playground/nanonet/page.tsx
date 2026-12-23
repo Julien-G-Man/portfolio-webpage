@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function NanoNetPlaygroundPage() {
   return (
-    <main className="bg-background">
+    <main data-nav-dark className="playground-dark bg-background text-foreground">
       <Header />
       <NanoNetPlayground />
       <Footer />
