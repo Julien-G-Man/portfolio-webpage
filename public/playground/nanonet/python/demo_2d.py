@@ -53,6 +53,8 @@ def draw():
         loss=np.mean(recent_losses) if recent_losses else None,
         accuracy=(model.predict(X) == y).mean(),
         boundary=model.forward(mesh).data[:, 1],
+        # The network view replays training points through these weights.
+        W1=model.W1.data, b1=model.b1.data, W2=model.W2.data, b2=model.b2.data,
     )
     recent_losses.clear()
 
