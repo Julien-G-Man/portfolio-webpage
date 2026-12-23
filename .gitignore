@@ -10,3 +10,6 @@ node_modules/
 .DS_Store
 .env
 tsconfig.tsbuildinfo
+
+# Generated at build time by scripts/copy-pyodide.mjs
+public/playground/pyodide/
