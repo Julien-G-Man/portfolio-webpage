@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * Drawn for the playground's dark panels: red for class 0 (a lighter shade of
@@ -15,29 +15,44 @@ const mix = (a: readonly number[], b: readonly number[], t: number) => a.map((va
 
 /** Must match GRID and EXTENT in public/playground/nanonet/python/demo_2d.py. */
 const GRID = 64
-const EXTENT = 1.5
+const EXTENT = 1.25
+
+/** Width of an element, kept up to date as it resizes. */
+function useWidth<T extends HTMLElement>() {
+  const ref = useRef<T>(null)
+  const [width, setWidth] = useState(0)
+  useEffect(() => {
+    const element = ref.current
+    if (!element) return
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+  return [ref, width] as const
+}
 
 /**
  * The 2D demo: the background is the model's probability of class 1 at every
- * point of a GRID x GRID mesh, the dots are the training data.
+ * point of a GRID x GRID mesh, the dots are the training data. Fills the width
+ * of its container as a square.
  */
 export function BoundaryPlot({
   points,
   labels,
   boundary,
-  size = 520,
 }: {
   points: Float32Array | null
   labels: Float32Array | null
   boundary: Float32Array | null
-  size?: number
 }) {
+  const [wrapperRef, size] = useWidth<HTMLDivElement>()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const meshRef = useRef<HTMLCanvasElement | null>(null)
+  const dot = Math.max(4, size / 110)
 
   useEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas) return
+    if (!canvas || !size) return
     const scale = window.devicePixelRatio || 1
     canvas.width = size * scale
     canvas.height = size * scale
@@ -78,7 +93,7 @@ export function BoundaryPlot({
         const x = ((points[i * 2] + EXTENT) / (2 * EXTENT)) * size
         const y = ((EXTENT - points[i * 2 + 1]) / (2 * EXTENT)) * size
         context.beginPath()
-        context.arc(x, y, 4, 0, Math.PI * 2)
+        context.arc(x, y, dot, 0, Math.PI * 2)
         context.fillStyle = `rgb(${(labels[i] > 0.5 ? CLASS_1 : CLASS_0).join(',')})`
         context.fill()
         context.lineWidth = 1.5
@@ -86,16 +101,18 @@ export function BoundaryPlot({
         context.stroke()
       }
     }
-  }, [points, labels, boundary, size])
+  }, [points, labels, boundary, size, dot])
 
   return (
-    <canvas
-      ref={canvasRef}
-      style={{ width: size, height: size }}
-      className="rounded-2xl border border-border"
-      aria-label="Training data and the model's current decision boundary"
-      role="img"
-    />
+    <div ref={wrapperRef} className="aspect-square w-full">
+      <canvas
+        ref={canvasRef}
+        style={{ width: size, height: size }}
+        className="rounded-2xl border border-border"
+        aria-label="Training data and the model's current decision boundary"
+        role="img"
+      />
+    </div>
   )
 }
 

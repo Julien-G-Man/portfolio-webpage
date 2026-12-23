@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { CodePanel } from './code-panel'
 import { LossChart, type HistoryPoint } from './loss-chart'
 import { useNanoNetWorker, type Demo, type Frame } from './use-nanonet-worker'
+import { NetworkView, type NetworkParams } from './network-view'
 import { BoundaryPlot, DigitPredictions, NeuronGrid } from './visuals'
 
 type Option<T> = { value: T; label: string }
@@ -45,6 +46,11 @@ const DEMOS = {
 
 const SPEEDS = ['Slow', 'Normal', 'Fast', 'Max']
 
+// Kept at module level so the network view's animation isn't restarted on every render.
+const CLASS_NAMES = ['Class A', 'Class B']
+const DIGIT_NAMES = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+const POINT_INPUTS = ['x', 'y']
+
 type Visual = {
   points: Float32Array | null
   labels: Float32Array | null
@@ -52,6 +58,7 @@ type Visual = {
   images: Float32Array | null
   imageLabels: Float32Array | null
   weights: { data: Float32Array; shape: number[] } | null
+  params: NetworkParams | null
   probabilities: Float32Array | null
   epoch: number
   step: number
@@ -67,6 +74,7 @@ const EMPTY: Visual = {
   images: null,
   imageLabels: null,
   weights: null,
+  params: null,
   probabilities: null,
   epoch: 0,
   step: 0,
@@ -116,7 +124,10 @@ export function NanoNetPlayground() {
         loss: loss ?? current.loss,
         accuracy,
         boundary: array('boundary') ?? current.boundary,
-        weights: frame.arrays.weights ?? current.weights,
+        weights: frame.arrays.W1 ?? current.weights,
+        params: frame.arrays.W1
+          ? { W1: frame.arrays.W1, b1: frame.arrays.b1, W2: frame.arrays.W2, b2: frame.arrays.b2 }
+          : current.params,
         probabilities: array('probabilities') ?? current.probabilities,
       }))
       if (loss !== undefined) setHistory((current) => [...current, { step, loss }])
@@ -224,8 +235,8 @@ export function NanoNetPlayground() {
                     around the data. Spiral is the hard one.
                   </p>
                   <Legend items={[{ colour: 'bg-accent', label: 'Class A' }, { colour: 'bg-neutral-200', label: 'Class B' }]} />
-                  <div className="mt-5 flex justify-center">
-                    <BoundaryPlot points={visual.points} labels={visual.labels} boundary={visual.boundary} size={480} />
+                  <div className="mt-5">
+                    <BoundaryPlot points={visual.points} labels={visual.labels} boundary={visual.boundary} />
                   </div>
                 </div>
               ) : (
@@ -366,6 +377,37 @@ export function NanoNetPlayground() {
                 <LossChart history={history} />
               </div>
             </aside>
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-border p-6">
+            <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-muted-foreground">Inside the network</h2>
+            <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
+              {demo === '2d'
+                ? 'One training point at a time flows left to right. Lines light up by how much signal they carry (red adds, grey subtracts), and hidden neurons glow by how strongly they fire.'
+                : 'One test digit at a time flows left to right. The 784 pixels are grouped into 49 blocks so the lines stay readable; lines light up by how much signal they carry (red adds, grey subtracts).'}
+            </p>
+            <div className="mt-5">
+              {demo === '2d' ? (
+                <NetworkView
+                  params={visual.params}
+                  examples={visual.points}
+                  labels={visual.labels}
+                  inputSize={2}
+                  inputNames={POINT_INPUTS}
+                  outputNames={CLASS_NAMES}
+                  pooled={false}
+                />
+              ) : (
+                <NetworkView
+                  params={visual.params}
+                  examples={visual.images}
+                  labels={visual.imageLabels}
+                  inputSize={784}
+                  outputNames={DIGIT_NAMES}
+                  pooled
+                />
+              )}
+            </div>
           </div>
 
           <div className="mt-12">

@@ -29,8 +29,10 @@ def draw():
         step=progress["step"],
         loss=np.mean(recent_losses) if recent_losses else None,
         accuracy=(model.predict(X_test[:CHECK]) == y_test[:CHECK]).mean(),
-        weights=model.W1.data,                        # 784 x hidden
+        W1=model.W1.data,                                  # 784 x hidden
         probabilities=model.forward(X_test[:WATCH]).data,  # WATCH x 10
+        # With W1, these let the network view replay test digits through the model.
+        b1=model.b1.data, W2=model.W2.data, b2=model.b2.data,
     )
     recent_losses.clear()
 
