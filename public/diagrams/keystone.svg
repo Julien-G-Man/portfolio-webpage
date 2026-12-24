@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" role="img" aria-labelledby="dg-title dg-desc">
+<title id="dg-title">Keystone system overview</title>
+<desc id="dg-desc">Documents are parsed, chunked, embedded and indexed into BM25, vector and graph stores. A LangGraph agent answers questions by calling hybrid search and graph search, and an answer finalizer checks every citation and claim before returning a verified answer or abstaining.</desc>
+<defs><marker id="head-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E53935"/></marker><marker id="head-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a4a4a"/></marker></defs>
+<rect width="1600" height="800" rx="24" fill="#ffffff"/>
+<text x="48" y="66" font-size="28" font-weight="700" fill="#1f1f1f" text-anchor="start">Keystone</text>
+<text x="48" y="98" font-size="15" font-weight="400" fill="#6b6b6b" text-anchor="start">Knowledge infrastructure for AI agents: every answer is checked against its sources.</text>
+<rect x="1352" y="44" width="200" height="34" rx="6" fill="#fafafa" stroke="#d9d9d9"/>
+<text x="1452" y="66" font-size="11.5" font-weight="700" fill="#4a4a4a" text-anchor="middle" letter-spacing="1.2">SYSTEM OVERVIEW</text>
+<rect x="230" y="140" width="310" height="486" rx="10" fill="#fafafa" stroke="#d9d9d9"/>
+<text x="250" y="176" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Ingestion</text>
+<rect x="566" y="140" width="310" height="486" rx="10" fill="#fafafa" stroke="#d9d9d9"/>
+<text x="586" y="176" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Stores</text>
+<rect x="902" y="140" width="310" height="486" rx="10" fill="#fafafa" stroke="#d9d9d9"/>
+<text x="922" y="176" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Retrieval</text>
+<rect x="1238" y="140" width="310" height="486" rx="10" fill="#fafafa" stroke="#d9d9d9"/>
+<text x="1258" y="176" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Agent</text>
+<rect x="48" y="222" width="150" height="64" rx="8" fill="#f3f3f3" stroke="#b9b9b9" stroke-width="1.2"/>
+<text x="123.0" y="250.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Documents</text>
+<text x="123.0" y="267.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">uploaded via FastAPI</text>
+<rect x="250" y="222" width="270" height="64" rx="8" fill="#fdecea" stroke="#e7a7a2" stroke-width="1.2"/>
+<text x="385.0" y="250.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Docling parsing</text>
+<text x="385.0" y="267.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">layout-aware text</text>
+<rect x="250" y="306" width="270" height="64" rx="8" fill="#fdecea" stroke="#e7a7a2" stroke-width="1.2"/>
+<text x="385.0" y="334.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Chunking</text>
+<text x="385.0" y="351.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">structural · recursive · semantic</text>
+<rect x="250" y="390" width="270" height="56" rx="8" fill="#fdecea" stroke="#e7a7a2" stroke-width="1.2"/>
+<text x="385.0" y="414.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Embeddings</text>
+<text x="385.0" y="431.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">one vector per chunk</text>
+<rect x="250" y="470" width="270" height="64" rx="8" fill="#fdecea" stroke="#e7a7a2" stroke-width="1.2"/>
+<text x="385.0" y="498.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Graph extraction</text>
+<text x="385.0" y="515.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">entities and relations</text>
+<path d="M 198 254 L 248 254" fill="none" stroke="#E53935" stroke-width="1.6" marker-end="url(#head-red)"/>
+<path d="M 385.0 286 L 385.0 304" fill="none" stroke="#E53935" stroke-width="1.6" marker-end="url(#head-red)"/>
+<path d="M 385.0 370 L 385.0 388" fill="none" stroke="#E53935" stroke-width="1.6" marker-end="url(#head-red)"/>
+<path d="M 250 338 L 240 338 L 240 502 L 248 502" fill="none" stroke="#E53935" stroke-width="1.6" marker-end="url(#head-red)"/>
+<rect x="586" y="306" width="270" height="64" rx="8" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.6"/>
+<text x="721.0" y="334.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">ParadeDB</text>
+<text x="721.0" y="351.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">BM25 text index</text>
+<rect x="586" y="390" width="270" height="56" rx="8" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.6"/>
+<text x="721.0" y="414.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Qdrant</text>
+<text x="721.0" y="431.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">vector index</text>
+<rect x="586" y="470" width="270" height="64" rx="8" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.6"/>
+<text x="721.0" y="498.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Neo4j</text>
+<text x="721.0" y="515.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">knowledge graph</text>
+<path d="M 520 338 L 584 338" fill="none" stroke="#E53935" stroke-width="1.6" marker-end="url(#head-red)"/>
+<path d="M 520 418 L 584 418" fill="none" stroke="#E53935" stroke-width="1.6" marker-end="url(#head-red)"/>
+<path d="M 520 502 L 584 502" fill="none" stroke="#E53935" stroke-width="1.6" marker-end="url(#head-red)"/>
+<rect x="922" y="306" width="270" height="140" rx="8" fill="#e9eff9" stroke="#94aad3" stroke-width="1.2"/>
+<text x="1057.0" y="355.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Hybrid search</text>
+<text x="1057.0" y="372.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">BM25 + vector, in parallel</text>
+<text x="1057.0" y="389.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">fused with RRF</text>
+<text x="1057.0" y="406.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">cross-encoder rerank</text>
+<rect x="922" y="470" width="270" height="64" rx="8" fill="#e9eff9" stroke="#94aad3" stroke-width="1.2"/>
+<text x="1057.0" y="498.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Graph search</text>
+<text x="1057.0" y="515.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">entities → linked chunks</text>
+<path d="M 856 338 L 920 338" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#head-dark)"/>
+<path d="M 856 418 L 920 418" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#head-dark)"/>
+<path d="M 856 502 L 920 502" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#head-dark)"/>
+<rect x="1258" y="222" width="270" height="64" rx="8" fill="#f3f3f3" stroke="#b9b9b9" stroke-width="1.2"/>
+<text x="1393.0" y="250.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Question</text>
+<text x="1393.0" y="267.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">via FastAPI or MCP</text>
+<rect x="1258" y="316" width="270" height="84" rx="8" fill="#fdf4e2" stroke="#dcb46a" stroke-width="1.2"/>
+<text x="1393.0" y="345.5" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">LangGraph agent</text>
+<text x="1393.0" y="362.5" font-size="12" font-weight="400" fill="#444" text-anchor="middle">chooses a search tool each step</text>
+<text x="1393.0" y="379.5" font-size="12" font-weight="400" fill="#444" text-anchor="middle">up to 5 decisions</text>
+<rect x="1258" y="430" width="270" height="64" rx="8" fill="#fdf4e2" stroke="#dcb46a" stroke-width="1.2"/>
+<text x="1393.0" y="458.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Answer finalizer</text>
+<text x="1393.0" y="475.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">checks every citation and claim</text>
+<rect x="1258" y="540" width="128" height="64" rx="8" fill="#edf5ea" stroke="#9cc28c" stroke-width="1.2"/>
+<text x="1322.0" y="568.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Verified answer</text>
+<text x="1322.0" y="585.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">with citations</text>
+<rect x="1400" y="540" width="128" height="64" rx="8" fill="#f3f3f3" stroke="#b9b9b9" stroke-width="1.2"/>
+<text x="1464.0" y="568.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">Abstains</text>
+<text x="1464.0" y="585.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">if unsupported</text>
+<path d="M 1393.0 286 L 1393.0 314" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#head-dark)"/>
+<path d="M 1393.0 400 L 1393.0 428" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#head-dark)"/>
+<path d="M 1322 494 L 1322 538" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#head-dark)"/>
+<path d="M 1464 494 L 1464 538" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#head-dark)"/>
+<path d="M 1194 358 L 1256 358" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#head-dark)" marker-start="url(#head-dark)"/>
+<path d="M 1194 502 L 1245 502 L 1245 384 L 1256 384" fill="none" stroke="#4a4a4a" stroke-width="1.6" marker-end="url(#head-dark)" marker-start="url(#head-dark)"/>
+<rect x="230" y="646" width="1318" height="56" rx="10" fill="#fafafa" stroke="#d9d9d9"/>
+<text x="889.0" y="679" font-size="13" font-weight="600" fill="#4a4a4a" text-anchor="middle" letter-spacing="0.4">MEMORY SERVICE   Redis: recent turns  ·  pgvector: session summaries and facts</text>
+<line x1="48" y1="730" x2="82" y2="730" stroke="#E53935" stroke-width="1.6"/>
+<text x="92" y="734" font-size="12" font-weight="400" fill="#6b6b6b" text-anchor="start">Ingestion: writing to the stores</text>
+<line x1="340" y1="730" x2="374" y2="730" stroke="#4a4a4a" stroke-width="1.6"/>
+<text x="384" y="734" font-size="12" font-weight="400" fill="#6b6b6b" text-anchor="start">Answering: reading and verifying</text>
+<text x="48" y="770" font-size="12" font-weight="400" fill="#6b6b6b" text-anchor="start">Models: Sentence Transformers / OpenAI for embeddings, Ollama / OpenAI for chat; local inference by default. Not yet: authentication and tenant isolation.</text>
+</svg>
