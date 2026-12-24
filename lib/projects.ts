@@ -60,7 +60,7 @@ const allProjects: Project[] = [
     playground: '/playground/nanonet',
     diagram: {
       src: '/diagrams/nanonet.svg',
-      alt: 'NanoNet training framework. Mini-batches of MNIST digits flow forward through the MLP: x @ W1 + b1, sigmoid, a @ W2 + b2, softmax and cross-entropy loss. Every operation records itself in the autograd engine\'s computation graph; loss.backward() walks the graph in reverse to produce gradients for W1, b1, W2 and b2. Adam turns the gradients into weight updates, and the loop repeats for the next batch. After training: the trained model, loss history, predictions and 95.2% test accuracy on full MNIST. An optional on_step callback runs after every batch. Correctness is checked by a hand-derived backprop version and numerical gradient tests.',
+      alt: 'NanoNet framework. Mini-batches of MNIST digits flow forward through the MLP: linear, sigmoid, linear, softmax and cross-entropy loss. Every operation records itself in the autograd engine\'s computation graph, and the backward pass applies the chain rule in reverse to get gradients. Adam turns them into weight updates for the next batch. Outputs: the trained model, loss history, predictions and 95.2% test accuracy on full MNIST. An optional on_step callback runs after every batch. Verified by hand-derived backprop and numerical gradient checks.',
       caption: 'One training step through NanoNet. Red paths carry data forward; grey paths carry gradients back and updates out.',
     },
     title: 'NanoNet',
