@@ -41,6 +41,11 @@ export type Project = {
 const allProjects: Project[] = [
   {
     slug: 'keystone',
+    diagram: {
+      src: '/diagrams/keystone.svg',
+      alt: 'Keystone system overview. Documents are parsed with Docling, chunked (structural, recursive or semantic), embedded, and run through graph extraction, then written to ParadeDB (BM25), Qdrant (vectors) and Neo4j (knowledge graph). A question arrives through FastAPI or MCP. The LangGraph agent queries hybrid search (BM25 and vector in parallel, fused with RRF, cross-encoder reranked) and graph search for up to five decisions. The answer finalizer checks every citation and claim, and returns a verified answer with citations or abstains. A separate memory service uses Redis for recent turns and pgvector for session summaries and facts.',
+      caption: 'How Keystone ingests documents and answers from them. Red paths write to the stores; grey paths read and verify.',
+    },
     title: 'Keystone',
     subtitle: 'Evidence-grounded knowledge infrastructure for AI agents',
     blurb: 'Document-grounded retrieval for AI agents, with answers checked against their citations.',
