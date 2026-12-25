@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { HomeSectionLink } from '@/components/home-section-link'
 
-const CV_PATH = '/Julien-Glory-Manana-Resume-June-2026.pdf'
+const CV_PATH = '/Julien-Glory-Manana-Resume-December-2026.pdf'
 
 type NavItem = {
   label: string
