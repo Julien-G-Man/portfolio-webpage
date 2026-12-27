@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 780" width="1600" height="780" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" role="img" aria-labelledby="dg-title dg-desc">
+<title id="dg-title">Ocasia system overview</title>
+<desc id="dg-desc">A React app on Vercel talks to one Django service on Render over HTTPS, server-sent events and WebSockets. Django runs the LangChain tutor agent, the REST API and live Clash games, and calls LLM providers, embeddings, a legacy FastAPI quiz service, PostgreSQL with pgvector, Redis, Cloudinary and Paystack.</desc>
+<defs><marker id="head-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E53935"/></marker><marker id="head-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4a4a4a"/></marker></defs>
+<rect width="1600" height="780" rx="24" fill="#ffffff"/>
+<text x="48" y="66" font-size="28" font-weight="700" fill="#1f1f1f" text-anchor="start">Ocasia</text>
+<text x="48" y="98" font-size="15" font-weight="400" fill="#6b6b6b" text-anchor="start">AI study platform: one Django service runs the API, the tutor agent and live quiz battles.</text>
+<rect x="1352" y="44" width="200" height="34" rx="6" fill="#fafafa" stroke="#d9d9d9"/>
+<text x="1452" y="66" font-size="11.5" font-weight="700" fill="#4a4a4a" text-anchor="middle" letter-spacing="1.2">SYSTEM OVERVIEW</text>
+<rect x="48" y="206" width="190" height="388" rx="8" fill="#f3f3f3" stroke="#b9b9b9" stroke-width="1.2"/>
+<text x="143.0" y="362.5" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">React app</text>
+<text x="143.0" y="379.5" font-size="12" font-weight="400" fill="#444" text-anchor="middle">hosted on Vercel</text>
+<text x="143.0" y="396.5" font-size="12" font-weight="400" fill="#444" text-anchor="middle"></text>
+<text x="143.0" y="413.5" font-size="12" font-weight="400" fill="#444" text-anchor="middle">quizzes · flashcards</text>
+<text x="143.0" y="430.5" font-size="12" font-weight="400" fill="#444" text-anchor="middle">tutor chat · Clash</text>
+<text x="143.0" y="447.5" font-size="12" font-weight="400" fill="#444" text-anchor="middle">dashboard</text>
+<rect x="320" y="140" width="480" height="486" rx="10" fill="#fafafa" stroke="#d9d9d9"/>
+<text x="340" y="176" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Django on Render (ASGI)</text>
+<rect x="344" y="206" width="432" height="100" rx="8" fill="#fdecea" stroke="#e7a7a2" stroke-width="1.2"/>
+<text x="560.0" y="244.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">Tutor agent</text>
+<text x="560.0" y="261.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">LangChain tool-calling loop</text>
+<text x="560.0" y="278.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">RAG over uploads: pgvector + BM25, fused with RRF</text>
+<rect x="344" y="320" width="432" height="100" rx="8" fill="#fdecea" stroke="#e7a7a2" stroke-width="1.2"/>
+<text x="560.0" y="358.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">REST API</text>
+<text x="560.0" y="375.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">Django REST Framework</text>
+<text x="560.0" y="392.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">auth · quiz · flashcards · dashboard · payments</text>
+<rect x="344" y="494" width="432" height="100" rx="8" fill="#fdecea" stroke="#e7a7a2" stroke-width="1.2"/>
+<text x="560.0" y="532.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">Clash</text>
+<text x="560.0" y="549.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">Django Channels WebSockets</text>
+<text x="560.0" y="566.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">live multiplayer quiz battles</text>
+<path d="M238 256 L344 256" stroke="#E53935" stroke-width="2" fill="none" marker-end="url(#head-red)"/>
+<text x="291.0" y="248" font-size="11.5" font-weight="600" fill="#E53935" text-anchor="middle">SSE stream</text>
+<path d="M238 370 L344 370" stroke="#E53935" stroke-width="2" fill="none" marker-end="url(#head-red)"/>
+<text x="291.0" y="362" font-size="11.5" font-weight="600" fill="#E53935" text-anchor="middle">HTTPS</text>
+<path d="M238 544 L344 544" stroke="#E53935" stroke-width="2" fill="none" marker-end="url(#head-red)"/>
+<text x="291.0" y="536" font-size="11.5" font-weight="600" fill="#E53935" text-anchor="middle">WebSocket</text>
+<rect x="880" y="140" width="672" height="282" rx="10" fill="#fafafa" stroke="#d9d9d9"/>
+<text x="900" y="176" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">AI</text>
+<rect x="904" y="206" width="300" height="100" rx="8" fill="#fdecea" stroke="#e7a7a2" stroke-width="1.2"/>
+<text x="1054.0" y="244.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">LLM providers</text>
+<text x="1054.0" y="261.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">OpenAI first</text>
+<text x="1054.0" y="278.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">Claude, NVIDIA, Azure… on failure</text>
+<rect x="1228" y="206" width="300" height="100" rx="8" fill="#fdecea" stroke="#e7a7a2" stroke-width="1.2"/>
+<text x="1378.0" y="244.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">Embeddings</text>
+<text x="1378.0" y="261.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">text-embedding-3-small</text>
+<text x="1378.0" y="278.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">1536-dim chunk vectors</text>
+<rect x="904" y="330" width="624" height="64" rx="8" fill="#f3f3f3" stroke="#b9b9b9" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="1216.0" y="358.5" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">Legacy FastAPI service</text>
+<text x="1216.0" y="375.5" font-size="12" font-weight="400" fill="#444" text-anchor="middle">quiz generation · retiring</text>
+<path d="M776 256 L904 256" stroke="#4a4a4a" stroke-width="2" fill="none" marker-end="url(#head-dark)"/>
+<text x="840.0" y="248" font-size="11.5" font-weight="600" fill="#4a4a4a" text-anchor="middle">tool calls</text>
+<path d="M776 362 L904 362" stroke="#4a4a4a" stroke-width="2" fill="none" marker-end="url(#head-dark)" stroke-dasharray="6 5"/>
+<text x="840.0" y="354" font-size="11.5" font-weight="600" fill="#4a4a4a" text-anchor="middle">internal call</text>
+<rect x="880" y="446" width="672" height="180" rx="10" fill="#fafafa" stroke="#d9d9d9"/>
+<text x="900" y="482" font-size="16" font-weight="700" fill="#1f1f1f" text-anchor="start">Data and services</text>
+<rect x="904" y="494" width="150" height="100" rx="8" fill="#f3f3f3" stroke="#b9b9b9" stroke-width="1.2"/>
+<text x="979.0" y="532.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">PostgreSQL</text>
+<text x="979.0" y="549.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">+ pgvector</text>
+<text x="979.0" y="566.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">app data, vectors</text>
+<rect x="1062" y="494" width="150" height="100" rx="8" fill="#f3f3f3" stroke="#b9b9b9" stroke-width="1.2"/>
+<text x="1137.0" y="532.0" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">Redis</text>
+<text x="1137.0" y="549.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">Upstash</text>
+<text x="1137.0" y="566.0" font-size="12" font-weight="400" fill="#444" text-anchor="middle">channels, cache</text>
+<rect x="1220" y="494" width="150" height="100" rx="8" fill="#f3f3f3" stroke="#b9b9b9" stroke-width="1.2"/>
+<text x="1295.0" y="540.5" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">Cloudinary</text>
+<text x="1295.0" y="557.5" font-size="12" font-weight="400" fill="#444" text-anchor="middle">files and CDN</text>
+<rect x="1378" y="494" width="150" height="100" rx="8" fill="#f3f3f3" stroke="#b9b9b9" stroke-width="1.2"/>
+<text x="1453.0" y="540.5" font-size="14" font-weight="600" fill="#1f1f1f" text-anchor="middle">Paystack</text>
+<text x="1453.0" y="557.5" font-size="12" font-weight="400" fill="#444" text-anchor="middle">donations</text>
+<path d="M776 544 L904 544" stroke="#4a4a4a" stroke-width="2" fill="none" marker-end="url(#head-dark)"/>
+<text x="840.0" y="536" font-size="11.5" font-weight="600" fill="#4a4a4a" text-anchor="middle">reads and writes</text>
+<path d="M48 682 L88 682" stroke="#E53935" stroke-width="2"/>
+<text x="98" y="686" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">Requests from the app</text>
+<path d="M300 682 L340 682" stroke="#4a4a4a" stroke-width="2"/>
+<text x="350" y="686" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">Calls from Django</text>
+<path d="M520 682 L560 682" stroke="#4a4a4a" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="570" y="686" font-size="12.5" font-weight="400" fill="#444" text-anchor="start">Legacy, being removed</text>
+<text x="48" y="730" font-size="12.5" font-weight="400" fill="#6b6b6b" text-anchor="start">Backend tests run in GitHub Actions; Render only deploys a commit once they pass.</text>
+</svg>

@@ -98,6 +98,11 @@ const allProjects: Project[] = [
   },
   {
     slug: 'ocasia',
+    diagram: {
+      src: '/diagrams/ocasia.svg',
+      alt: 'Ocasia system overview. A React app on Vercel talks to one Django service on Render: an SSE stream to the LangChain tutor agent, HTTPS to the Django REST API (auth, quiz, flashcards, dashboard, payments), and WebSockets to Clash, the live multiplayer quiz battles built on Django Channels. The tutor agent makes tool calls to LLM providers, OpenAI first with Claude, NVIDIA and Azure as fallbacks, and does RAG over uploaded documents with pgvector and BM25 fused by reciprocal rank fusion, using text-embedding-3-small embeddings. The REST API still calls a legacy FastAPI service for quiz generation, which is being retired. Django reads and writes PostgreSQL with pgvector, Upstash Redis for the channel layer and caching, Cloudinary for files, and Paystack for donations. Backend tests in GitHub Actions gate every Render deploy.',
+      caption: 'How Ocasia is deployed and how its parts talk. Red paths come from the app; grey paths are calls Django makes.',
+    },
     title: 'Ocasia',
     subtitle: 'AI-Powered Study Platform',
     blurb: 'Turns student notes into personalised quizzes, flashcards, and explanations.',
@@ -105,10 +110,10 @@ const allProjects: Project[] = [
     category: 'Education',
     date: 'March 2026',
     image: '/ai-tutor.jpg',
-    summary: 'An AI-powered study platform that turns student notes into personalised quizzes, flashcards, and explanations.',
-    description: 'Ocasia combines a Django application with an async AI service to help students study from their own material. I focused on backend architecture and the AI integration while collaborating with a friend on the frontend.',
-    highlights: ['GPT-4o-mini content generation', 'Django core logic and API gateway', 'Async FastAPI service for AI interactions', 'Persistent profiles, uploads, quizzes, and flashcards'],
-    technologies: ['Python', 'Django', 'FastAPI', 'React', 'PostgreSQL', 'RAG', 'Upstash Vector', 'Django Channels', 'Redis', 'OpenAI', 'OpenAI Embeddings', 'Claude', 'Paystack', 'Cloudinary'],
+    summary: 'An AI study platform with quiz generation, spaced-repetition flashcards, a tool-calling AI tutor that answers from uploaded documents, and live multiplayer quiz battles.',
+    description: 'Ocasia helps students study from their own material. It runs as one Django service on Render behind a React app on Vercel: the REST API, a LangChain tutor agent that streams answers over SSE and searches uploaded documents, and Clash, live quiz battles over WebSockets. The AI work began in a separate FastAPI service and has moved into Django, removing a network hop and a deployable; only quiz generation still goes through FastAPI. I focused on backend architecture and the AI integration while collaborating with a friend on the frontend.',
+    highlights: ['Tool-calling LangChain tutor with SSE streaming and RAG over uploaded PDFs, Word documents and slides', 'Hybrid document search in PostgreSQL: pgvector HNSW and BM25, fused with reciprocal rank fusion', 'Clash: live multiplayer quiz battles on Django Channels with an Upstash Redis channel layer', 'LLM provider cascade that falls back automatically across OpenAI, Claude, NVIDIA, Azure and others', 'Spaced-repetition flashcards, topic performance tracking and Redis response caching', 'Backend tests in GitHub Actions gate every Render deploy'],
+    technologies: ['Python', 'Django', 'Django REST Framework', 'LangChain', 'React', 'PostgreSQL', 'pgvector', 'RAG', 'Django Channels', 'Redis', 'OpenAI', 'Claude', 'FastAPI', 'Paystack', 'Cloudinary'],
     github: 'https://github.com/Julien-G-Man/ocasia',
     live: 'https://ocasia.vercel.app'
   },
