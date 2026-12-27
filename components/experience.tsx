@@ -4,16 +4,22 @@ import { useScrollFocus } from '@/hooks/use-scroll-focus'
 
 const experiences = [
   {
-    title: 'Technical Lead',
-    company: 'Project ReL — Enactus KNUST',
+    title: 'Backend Developer',
+    company: 'TekNova',
+    period: '12/2026  -  Present',
+    description: 'Building the backend for TekNova\'s website and content management system in Django. Own the core architecture end to end: database design, REST APIs, authentication, role-based access control and user management, plus content workflows, form submissions, email notifications and integrations.'
+  },
+  {
+    title: 'Co-Founder & CTO',
+    company: 'Signova (formerly Project ReL) — Enactus KNUST',
     period: '08/2026  -  Present',
-    description: 'Leading product and technical development of an accessible educational platform for Deaf and hard-of-hearing students. The work combines accessible learning materials, sign-language learning support, AI-powered tutoring, and a focus on educational inclusion.'
+    description: 'Leading technical direction and R&D for Signova, which is building real-time communication between Deaf sign-language users and hearing people. Rebuilt from scratch after rebranding from Project ReL. Finalist (top 7 teams) at the HatchPoint Innovations Challenge, with the final pitch in January 2027.'
   },
   {
     title: 'AI/ML Engineering Fellow',
     company: 'Next Generation of Tech Giants (nGOT Giants)',
     period: '02/2026  -  Present',
-    description: 'Hands-on engineering work across retrieval-augmented generation, semantic retrieval and recommendation systems, intelligent agents, and applied machine learning projects. I have also run fine-tuning experiments using LoRA and QLoRA approaches while learning how these systems behave in practice.'
+    description: 'Fellow at a four-year technology talent accelerator in Accra and Kumasi. In the 10-Day AI/ML & Agentic Systems Sprint (12-hour build days, notebooks to production), built a medical-literature RAG service with LlamaIndex, Pinecone and FastAPI, evaluated on precision and latency, alongside a containerised ETA-prediction service tracked with MLflow and DVC. Also ran LoRA and QLoRA fine-tuning experiments.'
   },
   {
     title: 'Product Engineering Intern',
