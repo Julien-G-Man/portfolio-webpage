@@ -11,9 +11,9 @@ const experiences = [
   },
   {
     title: 'Co-Founder & CTO',
-    company: 'Signova (formerly Project ReL) — Enactus KNUST',
+    company: 'Signova — Enactus KNUST',
     period: '08/2026  -  Present',
-    description: 'Leading technical direction and R&D for Signova, which is building real-time communication between Deaf sign-language users and hearing people. Rebuilt from scratch after rebranding from Project ReL. Finalist (top 7 teams) at the HatchPoint Innovations Challenge, with the final pitch in January 2027.'
+    description: 'Leading technical direction and R&D for Signova, which is building real-time communication between Deaf sign-language users and hearing people. Finalist (top 7 teams) at the HatchPoint Innovations Challenge, with the final pitch in January 2027.'
   },
   {
     title: 'AI/ML Engineering Fellow',
